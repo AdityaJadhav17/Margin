@@ -108,7 +108,7 @@ test('AC-94.4 runs for another commit count for nothing', () => {
 
 test('AC-94.4 the updater asks for up to 100 runs for exactly this commit', () => {
   expect(checksUrl(SHA)).toBe(
-    `https://api.github.com/repos/AdityaJadhav17/Personal-Tracker/commits/${SHA}/check-runs?per_page=100`,
+    `https://api.github.com/repos/AdityaJadhav17/Margin/commits/${SHA}/check-runs?per_page=100`,
   );
 });
 
@@ -266,4 +266,10 @@ test('AC-102.8 a marker that is not a full commit id counts as absent and is log
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('AC-109.1 the updater asks CI under the repository name Margin', () => {
+  expect(checksUrl(SHA)).toMatch(
+    /^https:\/\/api\.github\.com\/repos\/AdityaJadhav17\/Margin\/commits\//,
+  );
 });
