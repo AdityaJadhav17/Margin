@@ -34,7 +34,7 @@
 
 /* AC-57.7. High priority reads heavier, not louder. */
 .item--high .item__title {
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .item__done {

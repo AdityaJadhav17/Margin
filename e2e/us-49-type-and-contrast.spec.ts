@@ -80,7 +80,7 @@ test('AC-49.4 large text is tracked tighter, and text below body size never is',
   const rem = (size: string) =>
     size.endsWith('rem') ? Number.parseFloat(size) : null;
 
-  const large = all.filter(({ fontSize }) => (rem(fontSize) ?? 0) >= 1.125);
+  const large = all.filter(({ fontSize }) => (rem(fontSize) ?? 0) >= 1.5);
   const tightSmall = all.filter(
     ({ fontSize, tracking }) =>
       (rem(fontSize) ?? 99) < 0.9375 && tracking.startsWith('-'),

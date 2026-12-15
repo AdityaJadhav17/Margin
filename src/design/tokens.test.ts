@@ -50,3 +50,36 @@ test('AC-107.1 every surface, border and text colour is a grey', () => {
     }
   }
 });
+
+/** AC-107.2. Every style sheet, read as text. */
+const sheets = import.meta.glob('../**/*.css', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+/** AC-107.2. The type scale, in px at the default 16px root. */
+const SCALE = [11, 12, 13, 15, 16, 22, 26];
+
+test('AC-107.2 one type scale; no capitalised, tightened small or heavy text', () => {
+  for (const [file, text] of Object.entries(sheets)) {
+    for (const [, rem] of text.matchAll(/font-size:\s*([0-9.]+)rem/g)) {
+      expect(SCALE, `${file} font-size ${rem}rem`).toContain(Number(rem) * 16);
+    }
+    expect(text, `${file} text-transform`).not.toMatch(
+      /text-transform:\s*uppercase/,
+    );
+    for (const [, weight] of text.matchAll(/font-weight:\s*(\d+)/g)) {
+      expect(Number(weight), `${file} font-weight`).toBeLessThanOrEqual(600);
+    }
+    for (const block of text.split('}')) {
+      const size = /font-size:\s*([0-9.]+)rem/.exec(block)?.[1];
+      if (/letter-spacing:\s*-/.test(block) && size) {
+        expect(
+          Number(size),
+          `${file} tightened at ${size}rem`,
+        ).toBeGreaterThanOrEqual(1.5);
+      }
+    }
+  }
+});
