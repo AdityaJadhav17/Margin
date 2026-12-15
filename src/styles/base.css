@@ -50,9 +50,9 @@
   --space-4: 1rem;
   --space-5: 1.5rem;
   --space-6: 2rem;
-  /* AC-69.2. Two corners: controls, and anything that holds content. */
-  --radius: 6px;
-  --radius-card: 10px;
+  /* AC-108.7. Two corners: controls, and anything that holds content. */
+  --radius: 8px;
+  --radius-card: 12px;
   /* AC-62.3. The two button heights: in the page, and inside a row. */
   --control: 2.25rem;
   --control-small: 1.75rem;

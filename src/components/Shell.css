@@ -118,6 +118,7 @@
 .sidebar__item--current {
   font-weight: 500;
   color: var(--sidebar-current);
+  box-shadow: inset 0 0 0 1px var(--border);
   background: var(--sidebar-current-bg);
 }
 
@@ -244,7 +245,7 @@
   min-height: 48px;
   padding: 0 var(--space-3);
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: none;
   color: var(--text);
   font-size: 1rem;

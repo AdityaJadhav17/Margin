@@ -88,6 +88,7 @@
   .sidebar__item--current {
     color: var(--accent);
     font-weight: 500;
+    box-shadow: none;
   }
 
   /* AC-58.2's dot, on the icon's shoulder rather than at the row's end. */

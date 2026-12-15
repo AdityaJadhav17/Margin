@@ -13,9 +13,24 @@ test('AC-69.3 every spacing token is in rem', () => {
   for (const value of spaces) expect(value).toMatch(/^[\d.]+rem$/);
 });
 
-test('AC-69.2 two corner sizes: one for controls, one for containers', () => {
-  expect(css).toMatch(/--radius:\s*6px;/);
-  expect(css).toMatch(/--radius-card:\s*10px;/);
+test('AC-108.7 two corners: 8px for controls, 12px for containers', () => {
+  expect(css).toMatch(/--radius:\s*8px;/);
+  expect(css).toMatch(/--radius-card:\s*12px;/);
+});
+
+test('AC-108.7 filter choices are not pills', () => {
+  const filter = Object.entries(sheets).find(([f]) =>
+    f.endsWith('CategoryFilter.css'),
+  )![1];
+  expect(filter).not.toMatch(/border-radius:\s*999px/);
+});
+
+test('AC-108.7 where you are has a hairline', () => {
+  const shell = Object.entries(sheets).find(([f]) =>
+    f.endsWith('Shell.css'),
+  )![1];
+  const rule = shell.match(/\.sidebar__item--current\s*\{[^}]*\}/)![0];
+  expect(rule).toContain('box-shadow: inset 0 0 0 1px');
 });
 
 /** AC-107.1. The neutrals are grey; colour is left to the accent, courses and danger. */
