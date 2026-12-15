@@ -19,9 +19,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
+  /* AC-110.2. The gap every page title keeps, below the bar; the move
+     message is placed in it, against this box. */
+  position: relative;
   margin-bottom: var(--space-4);
+}
+
+.calendar__bar .page-title {
+  margin-bottom: 0;
 }
 
 .calendar__moves {
@@ -72,9 +79,11 @@
 }
 
 /* AC-108.6. A fixed table sizes columns from this header row, so the Week
-   column takes its narrow width here, not on the cells below. */
+   column takes its narrow width here, not on the cells below. AC-110.2:
+   centred over its counts. */
 .calendar__weekday:last-child {
   width: 56px;
+  text-align: center;
 }
 
 /* AC-63.1. Just the chevron, square. */
@@ -86,7 +95,7 @@
 .calendar__cell {
   /* AC-63.5. The month's weeks share the window below the title and
      weekdays, and never shrink under the height a cell always had. */
-  height: max(88px, calc((100vh - 12rem) / var(--weeks, 6)));
+  height: max(88px, calc((100vh - 9.25rem) / var(--weeks, 6)));
   padding: var(--space-2);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -377,15 +386,35 @@
   cursor: grab;
 }
 
-/* Holds its height while empty, so the grid does not jump on the first drop. */
+/* AC-110.2. In the band under the title row, out of the flow: a message
+   never moves the grid, and empty it takes no room but stays announced. */
 .calendar__moved {
-  min-height: 1.5em;
-  margin: 0 0 var(--space-2);
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  margin: 0;
+  overflow: hidden;
   font-size: 0.8125rem;
+  line-height: 1rem;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--text-muted);
 }
 
 @media (max-width: 700px) {
+  /* AC-110.2. On a phone a message has no room beside the title, so it
+     takes its own row and wraps in full; empty, it stays out of the flow. */
+  .calendar__moved:not(:empty) {
+    position: static;
+    order: 1;
+    flex: 1 0 100%;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
   .calendar__cell {
     height: 64px;
     padding: var(--space-1);
