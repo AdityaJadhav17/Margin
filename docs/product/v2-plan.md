@@ -420,3 +420,4 @@ passed 1,300 lines.
 - [US-105, locked stays locked in every copy](stories/US-105.md)
 - [US-106, locked stays locked, whatever the timing](stories/US-106.md)
 - [US-107, quieter type, copy and palette](stories/US-107.md)
+- [US-108, the date in the margin](stories/US-108.md)
