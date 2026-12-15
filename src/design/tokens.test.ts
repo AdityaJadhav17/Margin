@@ -83,3 +83,23 @@ test('AC-107.2 one type scale; no capitalised, tightened small or heavy text', (
     }
   }
 });
+
+/** AC-108.1. Spacing properties, and what a length in them may be. */
+const SPACING =
+  /(?:^|[\s;{])(margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left)(?:-[a-z-]+)?:\s*([^;{}]+);/g;
+
+test('AC-108.1 every margin, padding, gap and offset is on a 4px grid', () => {
+  for (const [file, text] of Object.entries(sheets)) {
+    for (const [, prop, value] of text.matchAll(SPACING)) {
+      for (const [length, n, unit] of value!.matchAll(
+        /(-?[0-9.]+)(px|rem)\b/g,
+      )) {
+        const px = Math.abs(Number(n)) * (unit === 'rem' ? 16 : 1);
+        expect(
+          px % 4 === 0 || px === 1 || px === 2,
+          `${file} ${prop}: ${length}`,
+        ).toBe(true);
+      }
+    }
+  }
+});

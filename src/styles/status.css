@@ -26,7 +26,7 @@
 /*
  * AC-64.1. Home's status floats at the foot of the window, over the list, so
  * it takes no room in the page (AC-62.5). Centred on the content, not the
- * window: the sidebar is 210px wide.
+ * window: the sidebar is 240px wide.
  */
 .status--toast {
   position: fixed;
@@ -35,7 +35,7 @@
   top: auto;
   right: auto;
   bottom: var(--space-5);
-  left: calc(50% + 105px);
+  left: calc(50% + 120px);
   z-index: 3;
   min-height: 0;
   margin: 0;

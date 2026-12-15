@@ -18,7 +18,7 @@
 
 .shell {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-columns: 240px minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -30,7 +30,7 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
-  padding: var(--space-5) var(--space-3);
+  padding: var(--space-5) var(--space-4);
   background: var(--sidebar-bg);
   border-right: 1px solid var(--border);
 }
@@ -128,7 +128,7 @@
   width: 100%;
   max-width: 900px;
   margin-inline: auto;
-  padding: var(--space-5) var(--space-5) var(--space-5);
+  padding: var(--space-6) var(--space-6) var(--space-6);
 }
 
 /* AC-66.1. The phone's More tab and + button; a wide screen has the sidebar. */

@@ -14,7 +14,7 @@
 }
 
 .today__summary {
-  margin: 6px 0 0;
+  margin: var(--space-1) 0 0;
   color: var(--text-muted);
 }
 
@@ -35,7 +35,7 @@
     top: 0;
     right: 0;
     /* Beside the sidebar; narrow.css takes it to the screen's edge. */
-    left: 210px;
+    left: 240px;
     z-index: 3;
     display: flex;
     align-items: center;
