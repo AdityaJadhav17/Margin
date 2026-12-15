@@ -61,3 +61,14 @@ describe('the shapes a real series can take', () => {
     expect(container.querySelectorAll('circle')).toHaveLength(0);
   });
 });
+
+test('AC-108.8 the area under the line is shaded', () => {
+  const { container } = render(
+    <Chart label="shaded" values={[1, 3, 2]} max={5} />,
+  );
+
+  // The fill is decorative and aria-hidden inside the img, so a class is the
+  // only way to find it.
+  const fill = container.querySelector('.chart__fill');
+  expect(fill?.tagName.toLowerCase()).toBe('path');
+});

@@ -1,4 +1,5 @@
 import {
+  weekdayMonth,
   dayHeading,
   shortDay,
   dayLabel,
@@ -580,4 +581,8 @@ describe('US-102 typed and imported dates keep the stored range', () => {
     expect(fromIcsDate('19600101T120000Z')).toBeNull();
     expect(fromIcsDate('20261008T065900Z')).not.toBeNull();
   });
+});
+
+test('AC-108.8 weekdayMonth names the weekday and month of a day', () => {
+  expect(weekdayMonth('2026-09-16')).toBe('Wednesday, September');
 });

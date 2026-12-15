@@ -55,7 +55,25 @@
 .chart__svg {
   display: block;
   width: 100%;
-  height: 90px;
+  height: 96px;
+}
+
+/* AC-108.8. The first chart is the moment; the others are quiet. */
+.chart:first-of-type .chart__svg {
+  height: 240px;
+}
+
+.chart__fill {
+  fill: color-mix(in srgb, var(--accent) 12%, transparent);
+  stroke: none;
+}
+
+.chart:not(:first-of-type) .chart__line {
+  stroke: var(--text-muted);
+}
+
+.chart:not(:first-of-type) .chart__fill {
+  display: none;
 }
 
 .chart__dates {

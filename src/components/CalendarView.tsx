@@ -4,6 +4,7 @@ import { HEAVY_WEEK, monthGrid, weekLoad } from '../domain/calendar';
 import type { DayCell } from '../domain/calendar';
 import {
   dayLabel,
+  weekdayMonth,
   gridDate,
   monthLabel,
   monthValue,
@@ -290,7 +291,13 @@ export default function CalendarView({
         >
           <div className="calendar__day-bar">
             <h3 className="calendar__day-title" id="calendar-day">
-              {dayLabel(openCell.day)}
+              <span className="visually-hidden">{dayLabel(openCell.day)}</span>
+              <span className="calendar__day-number" aria-hidden="true">
+                {Number(openCell.day.slice(-2))}
+              </span>
+              <span className="calendar__day-words" aria-hidden="true">
+                {weekdayMonth(openCell.day)}
+              </span>
             </h3>
             <button
               className="calendar__move"
