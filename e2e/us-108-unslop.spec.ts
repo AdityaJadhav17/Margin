@@ -44,7 +44,7 @@ async function seedUnslop(page: Page) {
     goals: [
       {
         id: 'g1',
-        title: 'Finish the semester with a B+ average and keep it',
+        name: 'Finish the semester with a B+ average and keep it',
         createdAt: iso(-10),
       },
     ],
@@ -104,4 +104,67 @@ test('AC-108.5 nothing renders heavier than 500', async ({ page }) => {
     );
   }
   expect(heavy).toEqual([]);
+});
+
+test.describe('AC-108.6 on a phone', () => {
+  test.use({
+    viewport: { width: 375, height: 812 },
+    isMobile: true,
+    hasTouch: true,
+  });
+
+  test('AC-108.6 no view or open sheet scrolls sideways at 375px', async ({
+    page,
+  }) => {
+    await seedUnslop(page);
+    const wide: string[] = [];
+    const scrollWidth = () =>
+      page.evaluate(() => document.documentElement.scrollWidth);
+    for (const label of ['Home', 'Calendar', 'Goals']) {
+      await page
+        .getByRole('navigation', { name: 'Views' })
+        .getByRole('button', { name: label, exact: true })
+        .first()
+        .click();
+      await expect(
+        page.getByRole('main').getByRole('heading', { level: 1 }),
+      ).toBeVisible();
+      const width = await scrollWidth();
+      if (width > 375) wide.push(`${label}: ${width}`);
+    }
+    await page
+      .getByRole('navigation', { name: 'Views' })
+      .getByRole('button', { name: 'Home', exact: true })
+      .first()
+      .click();
+    await page
+      .getByRole('button', { name: 'Add a deadline', exact: true })
+      .click();
+    const sheet = page.getByRole('dialog', { name: 'Add a deadline' });
+    await expect(sheet).toBeVisible();
+    const width = await scrollWidth();
+    if (width > 375) wide.push(`Home with sheet: ${width}`);
+    wide.push(
+      ...(await sheet.evaluate((root) =>
+        [...root.querySelectorAll('*')]
+          .filter((el) => el.getBoundingClientRect().right > 375.5)
+          .map((el) => `<${el.tagName.toLowerCase()} class="${el.className}">`),
+      )),
+    );
+    expect(wide).toEqual([]);
+  });
+});
+
+test('AC-108.6 the calendar uses the width beside the sidebar', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await seedUnslop(page);
+  await page
+    .getByRole('navigation', { name: 'Views' })
+    .getByRole('button', { name: 'Calendar', exact: true })
+    .click();
+  await expect(page.locator('.calendar')).toBeVisible();
+  const box = await page.locator('#main').boundingBox();
+  expect(box?.width).toBeGreaterThanOrEqual(980);
 });

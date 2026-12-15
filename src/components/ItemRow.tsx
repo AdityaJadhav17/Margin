@@ -190,7 +190,12 @@ export default function ItemRow({
         {course.name}
       </span>
     ),
-    goal && <span key="goal">{goal.name}</span>,
+    // AC-108.6. A long goal name ends in an ellipsis instead of widening the page.
+    goal && (
+      <span className="item__written" key="goal">
+        {goal.name}
+      </span>
+    ),
     // AC-28.6. A thing that comes back should say so where you read it.
     item.repeat !== 'none' && <span key="repeat">Repeats {item.repeat}</span>,
     // AC-45.2 and AC-45.3: where a step belongs, how a project is going.

@@ -134,6 +134,11 @@
   padding: var(--space-6) var(--space-6) var(--space-6);
 }
 
+/* AC-108.6. The calendar grid gets the width beside the sidebar. */
+.shell__main:has(.calendar) {
+  max-width: 1200px;
+}
+
 /* AC-66.1. The phone's More tab and + button; a wide screen has the sidebar. */
 .sidebar__more,
 .sidebar__add {

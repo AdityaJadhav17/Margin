@@ -71,6 +71,12 @@
   text-align: left;
 }
 
+/* AC-108.6. A fixed table sizes columns from this header row, so the Week
+   column takes its narrow width here, not on the cells below. */
+.calendar__weekday:last-child {
+  width: 56px;
+}
+
 /* AC-63.1. Just the chevron, square. */
 .calendar__move--icon {
   width: var(--control);

@@ -120,6 +120,6 @@ test('AC-60.3 and AC-60.4 a course keeps one colour on its card and on the calen
   const homework = await bar('HW 1');
   expect(project.color).toBe(BLUE);
   expect(homework.color).toBe(AMBER);
-  expect(Number(project.weight)).toBeGreaterThanOrEqual(600);
-  expect(Number(homework.weight)).toBeLessThan(600);
+  // AC-108.5 supersedes the look: two weights, so high is heavier, not bold.
+  expect(Number(project.weight)).toBeGreaterThan(Number(homework.weight));
 });
