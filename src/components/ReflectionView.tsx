@@ -71,7 +71,7 @@ export default function ReflectionView({
       <h3 className="reflections__heading">Past days</h3>
 
       {past.length === 0 ? (
-        <p className="reflections__empty">Nothing recorded yet.</p>
+        <p className="reflections__empty">Nothing recorded yet</p>
       ) : (
         <ul className="reflection-list">
           {past.map((entry) => (

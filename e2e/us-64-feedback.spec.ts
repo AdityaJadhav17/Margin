@@ -62,7 +62,7 @@ test('AC-64.3 a due backup makes Export the primary button, and exporting settle
   expect(await background()).toBe(ACCENT);
   expect(
     await page
-      .getByText('Not backed up yet.', { exact: true })
+      .getByText('Not backed up yet', { exact: true })
       .evaluate((el) => getComputedStyle(el).color),
   ).toBe(DANGER);
 

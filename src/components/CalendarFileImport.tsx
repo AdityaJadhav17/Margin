@@ -106,7 +106,7 @@ export default function CalendarFileImport({
               ))}
             </ul>
           ) : (
-            <p>Nothing new to add.</p>
+            <p>Nothing new to add</p>
           )}
 
           {leftOut.length > 0 && <p>{leftOut.join(' and ')} are left out.</p>}

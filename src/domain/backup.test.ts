@@ -19,7 +19,7 @@ test('AC-40.2 nothing to lose means nothing to say', () => {
 });
 
 test('AC-40.2 items that have never been exported say so', () => {
-  expect(backupNotice(null, true, NOW)).toBe('Not backed up yet.');
+  expect(backupNotice(null, true, NOW)).toBe('Not backed up yet');
 });
 
 test('AC-40.3 a backup under a week old says nothing', () => {

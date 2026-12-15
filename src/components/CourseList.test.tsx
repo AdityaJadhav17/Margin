@@ -198,7 +198,7 @@ test('with no courses an empty state explains what this is for', () => {
     <CourseList onEdit={noop} courses={[]} onAdd={noop} onDelete={noop} />,
   );
 
-  expect(screen.getByText('No courses yet.')).toBeVisible();
+  expect(screen.getByText('No courses yet')).toBeVisible();
 });
 
 describe('US-60 the list first', () => {

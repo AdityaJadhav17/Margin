@@ -24,7 +24,7 @@ test('AC-13.2 moving to Courses swaps the view and the marker', async ({
 
   await page.getByRole('button', { name: 'Courses' }).click();
 
-  await expect(page.getByText('No courses yet.')).toBeVisible();
+  await expect(page.getByText('No courses yet')).toBeVisible();
   await expect(page.getByLabel('Title', { exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Courses' })).toHaveAttribute(
     'aria-current',
@@ -63,13 +63,13 @@ test('AC-13.3 a view can be opened from the keyboard alone', async ({
   for (let i = 0; i <= courses + 1; i += 1) await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
 
-  await expect(page.getByText('No courses yet.')).toBeVisible();
+  await expect(page.getByText('No courses yet')).toBeVisible();
 });
 
 test('AC-13.4 reloading puts you back on Home', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Courses' }).click();
-  await expect(page.getByText('No courses yet.')).toBeVisible();
+  await expect(page.getByText('No courses yet')).toBeVisible();
 
   await page.reload();
 

@@ -39,14 +39,14 @@ test('AC-14.2 a goal with no name is refused', async ({ page }) => {
   await page.getByRole('button', { name: 'Add goal' }).click();
 
   await expect(page.getByText('Give the goal a name.')).toBeVisible();
-  await expect(page.getByText('No goals yet.')).toBeVisible();
+  await expect(page.getByText('No goals yet')).toBeVisible();
 });
 
 test('AC-14.4 the goals view starts empty', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Goals' }).click();
 
-  await expect(page.getByText('No goals yet.')).toBeVisible();
+  await expect(page.getByText('No goals yet')).toBeVisible();
 });
 
 test('AC-15.1 and AC-15.3 progress moves as items are finished', async ({
@@ -118,7 +118,7 @@ test('AC-20.1 and AC-20.3 deleting a goal asks, then keeps the items', async ({
   ).toBeVisible();
 
   await page.getByRole('button', { name: 'Yes, delete' }).click();
-  await expect(page.getByText('No goals yet.')).toBeVisible();
+  await expect(page.getByText('No goals yet')).toBeVisible();
 
   await page.getByRole('button', { name: 'Home' }).click();
   await expect(page.getByText('Pset 1')).toBeVisible();

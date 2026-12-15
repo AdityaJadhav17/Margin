@@ -18,7 +18,7 @@ export function backupNotice(
   now: Date,
 ): string | null {
   if (!hasItems) return null;
-  if (lastBackupAt === null) return 'Not backed up yet.';
+  if (lastBackupAt === null) return 'Not backed up yet';
 
   const days = daysBetween(lastBackupAt, now);
   return days < WEEK ? null : `Last backup ${days} days ago.`;

@@ -234,7 +234,7 @@ export default function CalendarView({
             ))}
             {/* AC-45.6. How much lands in each week, seen a month ahead. */}
             <th className="calendar__weekday" scope="col">
-              <span aria-hidden="true">Load</span>
+              <span aria-hidden="true">Week</span>
               <span className="visually-hidden">Deadlines that week</span>
             </th>
           </tr>
@@ -335,7 +335,7 @@ export default function CalendarView({
             </>
           )}
           {openCell.items.length + openCell.repeats.length === 0 && (
-            <p className="calendar__day-empty">Nothing due this day.</p>
+            <p className="calendar__day-empty">Nothing due this day</p>
           )}
           <AddItemForm
             onAdd={onAdd}

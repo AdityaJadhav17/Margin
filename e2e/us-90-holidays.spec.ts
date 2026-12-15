@@ -32,7 +32,7 @@ test('AC-90.5 a holiday is not a deadline: Home stays empty and nothing is store
   await expect(cell(page, 'September 7, 2026')).toContainText('Labor Day');
 
   await nav(page, 'Home').click();
-  await expect(page.getByText('Nothing due yet.')).toBeVisible();
+  await expect(page.getByText('Nothing due yet')).toBeVisible();
   const stored = await page.evaluate(() =>
     localStorage.getItem('personal-tracker/v1'),
   );

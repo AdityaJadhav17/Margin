@@ -204,7 +204,7 @@ export default function CourseList({
 
       {courses.length === 0 ? (
         <section className="empty">
-          <p>No courses yet.</p>
+          <p>No courses yet</p>
           <p>
             Keep the details you would otherwise dig out of email every week:
             where it meets, your professor&rsquo;s address, when office hours

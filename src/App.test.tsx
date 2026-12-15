@@ -92,7 +92,7 @@ test('AC-11.1 on first launch no group headings are rendered', () => {
 test('AC-11.1 an empty state with an add action is shown', () => {
   render(<App />);
 
-  expect(screen.getByText('Nothing due yet.')).toBeVisible();
+  expect(screen.getByText('Nothing due yet')).toBeVisible();
   expect(
     screen.getByRole('button', { name: 'Add your first item' }),
   ).toBeVisible();
@@ -111,7 +111,7 @@ test('AC-11.1 the empty state goes away once an item exists', async () => {
   render(<App />);
   await addItem('Rent', '2026-10-01');
 
-  expect(screen.queryByText('Nothing due yet.')).not.toBeInTheDocument();
+  expect(screen.queryByText('Nothing due yet')).not.toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 2 })).toBeVisible();
 });
 
@@ -134,7 +134,7 @@ test('AC-11.2 the add form is not offered when storage cannot be read', () => {
   render(<App />);
 
   expect(screen.queryByLabelText('Title')).not.toBeInTheDocument();
-  expect(screen.queryByText('Nothing due yet.')).not.toBeInTheDocument();
+  expect(screen.queryByText('Nothing due yet')).not.toBeInTheDocument();
 });
 
 test('AC-11.1 the app name is still shown in both empty and error states', () => {
@@ -221,7 +221,7 @@ test('AC-05.1 finishing everything shows the empty state, not a blank page', asy
 
   await user.click(screen.getByRole('button', { name: 'Mark Rent done' }));
 
-  expect(screen.getByText('Nothing due yet.')).toBeVisible();
+  expect(screen.getByText('Nothing due yet')).toBeVisible();
 });
 
 test('AC-05.2 pressing u brings back the item just marked done', async () => {
@@ -497,7 +497,7 @@ test('AC-09.2 exporting an empty database gives a valid file, not an error', asy
   const blobs = captureExport();
 
   render(<App />);
-  expect(screen.getByText('Nothing due yet.')).toBeVisible();
+  expect(screen.getByText('Nothing due yet')).toBeVisible();
 
   await openData();
   await user.click(screen.getByRole('button', { name: 'Export' }));
@@ -912,7 +912,7 @@ test('AC-07.1 the courses view starts empty and says so', async () => {
   render(<App />);
   await goTo('Courses');
 
-  expect(screen.getByText('No courses yet.')).toBeVisible();
+  expect(screen.getByText('No courses yet')).toBeVisible();
 });
 
 test('moving between views swaps what is shown', async () => {
@@ -1030,7 +1030,7 @@ test('AC-14.4 the goals view starts empty and says so', async () => {
   render(<App />);
   await goTo('Goals');
 
-  expect(screen.getByText('No goals yet.')).toBeVisible();
+  expect(screen.getByText('No goals yet')).toBeVisible();
 });
 
 /** A date the given number of days from today, as the date control wants it. */
@@ -1654,12 +1654,12 @@ test('AC-40.5 a refused save keeps what you typed in the form', async () => {
 
 test('AC-40.2 items that were never exported say they are not backed up', async () => {
   render(<App />);
-  expect(screen.queryByText('Not backed up yet.')).toBeNull();
+  expect(screen.queryByText('Not backed up yet')).toBeNull();
 
   await addItem('Rent', todayIso());
   await openData();
 
-  expect(screen.getByText('Not backed up yet.')).toBeVisible();
+  expect(screen.getByText('Not backed up yet')).toBeVisible();
 });
 
 test('AC-40.4 Export records the backup, and the reminder stays gone after a reload', async () => {
@@ -1671,11 +1671,11 @@ test('AC-40.4 Export records the backup, and the reminder stays gone after a rel
   await openData();
   await user.click(screen.getByRole('button', { name: 'Export' }));
 
-  expect(screen.queryByText('Not backed up yet.')).toBeNull();
+  expect(screen.queryByText('Not backed up yet')).toBeNull();
   first.unmount();
   render(<App />);
   await screen.findByText('Rent');
-  expect(screen.queryByText('Not backed up yet.')).toBeNull();
+  expect(screen.queryByText('Not backed up yet')).toBeNull();
   const stored = JSON.parse(localStorage.getItem('personal-tracker/v1')!) as {
     lastBackupAt: string | null;
   };
@@ -1906,7 +1906,7 @@ describe('US-58 one place for data, and a title on every view', () => {
 
     expect(data()).toHaveAccessibleDescription('Backup due');
     await goTo('Data');
-    expect(screen.getByText('Not backed up yet.')).toBeVisible();
+    expect(screen.getByText('Not backed up yet')).toBeVisible();
   });
 
   test('AC-58.3 every view opens with one level-one heading that names it', async () => {

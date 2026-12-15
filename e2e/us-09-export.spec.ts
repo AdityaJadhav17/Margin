@@ -74,7 +74,7 @@ test('AC-09.2 exporting an empty database downloads a valid file', async ({
   page,
 }) => {
   await page.goto('/');
-  await expect(page.getByText('Nothing due yet.')).toBeVisible();
+  await expect(page.getByText('Nothing due yet')).toBeVisible();
 
   const { text } = await exportAndRead(page);
 

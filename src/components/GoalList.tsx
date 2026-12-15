@@ -247,7 +247,7 @@ export default function GoalList({
 
       {goals.length === 0 ? (
         <section className="empty">
-          <p>No goals yet.</p>
+          <p>No goals yet</p>
           <p>
             A goal is something to aim at with a date on it. Items you add can
             belong to one, and each goal shows how much of its work is done.

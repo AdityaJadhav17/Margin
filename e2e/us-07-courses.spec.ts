@@ -55,7 +55,7 @@ test('AC-07.1 a course with no name is refused', async ({ page }) => {
   await page.getByRole('button', { name: 'Add course' }).click();
 
   await expect(page.getByText('Give the course a name.')).toBeVisible();
-  await expect(page.getByText('No courses yet.')).toBeVisible();
+  await expect(page.getByText('No courses yet')).toBeVisible();
 });
 
 test('AC-07.2 an item can be given a course, and keeps it after a reload', async ({
@@ -122,7 +122,7 @@ test('AC-07.3 and AC-20.3 deleting asks first, then keeps the items', async ({
 
   await page.getByRole('button', { name: 'Yes, delete' }).click();
 
-  await expect(page.getByText('No courses yet.')).toBeVisible();
+  await expect(page.getByText('No courses yet')).toBeVisible();
 
   await page.getByRole('button', { name: 'Home' }).click();
   await expect(page.getByText('Project')).toBeVisible();
@@ -149,7 +149,7 @@ test('AC-20.3 keeping the course removes nothing', async ({ page }) => {
   await page.getByRole('button', { name: 'Keep' }).click();
 
   await expect(page.getByRole('heading', { name: 'CSE 100' })).toBeVisible();
-  await expect(page.getByText('No courses yet.')).toHaveCount(0);
+  await expect(page.getByText('No courses yet')).toHaveCount(0);
 });
 
 test('courses survive an export and import round trip', async ({ page }) => {
