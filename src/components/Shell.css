@@ -210,7 +210,7 @@
     translate: none;
     opacity: 0;
     transition:
-      opacity var(--speed-leave) var(--ease-out),
+      opacity var(--speed-enter) var(--ease-out),
       display var(--speed-leave) allow-discrete,
       overlay var(--speed-leave) allow-discrete;
   }
@@ -262,7 +262,7 @@
 }
 
 .sheet__link[aria-current='page'] {
-  color: var(--accent);
+  color: var(--text);
   font-weight: 500;
 }
 

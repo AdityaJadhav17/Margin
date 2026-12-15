@@ -356,13 +356,13 @@
 }
 
 /* AC-48.2, changed by US-53. The open day grows out of its cell: a fade and
-   a scale from 96%, 200ms, from the side nearest the cell. apple-design:
+   a scale from 96%, 300ms, from the side nearest the cell. apple-design:
    something opens from where you reached for it. */
 .calendar__day {
   transform-origin: left top;
   transition:
-    opacity var(--speed-leave) var(--ease-out),
-    scale var(--speed-leave) var(--ease-out);
+    opacity var(--speed-enter) var(--ease-out),
+    scale var(--speed-enter) var(--ease-out);
 }
 
 @starting-style {

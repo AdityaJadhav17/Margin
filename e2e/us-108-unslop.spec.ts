@@ -168,3 +168,30 @@ test('AC-108.6 the calendar uses the width beside the sidebar', async ({
   const box = await page.locator('#main').boundingBox();
   expect(box?.width).toBeGreaterThanOrEqual(980);
 });
+
+test('AC-108.8 the main chart scale labels sit level with its gridlines', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await seedUnslop(page);
+  await page
+    .getByRole('navigation', { name: 'Views' })
+    .getByRole('button', { name: 'Trends', exact: true })
+    .click();
+  const chart = page.locator('.chart').first();
+  await expect(chart.locator('.chart__axis').first()).toBeAttached();
+  const [labels, lines] = await chart.evaluate((root) => {
+    const mid = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return r.top + r.height / 2;
+    };
+    return [
+      [...root.querySelectorAll('.chart__scale span')].map(mid),
+      [...root.querySelectorAll('.chart__axis')].map(mid),
+    ];
+  });
+  expect(labels).toHaveLength(2);
+  expect(lines).toHaveLength(2);
+  expect(Math.abs(labels[0]! - lines[0]!)).toBeLessThanOrEqual(2);
+  expect(Math.abs(labels[1]! - lines[1]!)).toBeLessThanOrEqual(2);
+});

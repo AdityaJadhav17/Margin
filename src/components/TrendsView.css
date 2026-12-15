@@ -63,6 +63,12 @@
   height: 240px;
 }
 
+/* The plot pads 6 of 80 units top and bottom, so at 240px the labels move in
+   18px (plus the 1px border), less half a line, to meet the gridlines. */
+.chart:first-of-type .chart__scale {
+  padding-block: calc(240px * 6 / 80 + 1px - 0.5lh);
+}
+
 .chart__fill {
   fill: color-mix(in srgb, var(--accent) 12%, transparent);
   stroke: none;

@@ -212,3 +212,30 @@ test('AC-108.9 script-side motion uses the same curve and durations', () => {
     }
   }
 });
+
+test('AC-108.2 the phone marks the current tab and sheet link in ink', () => {
+  const block = (file: string, selector: string) => {
+    const text = Object.entries(sheets).find(([f]) => f.endsWith(file))![1];
+    return text.split(selector + ' {')[1]?.split('}')[0] ?? '';
+  };
+  for (const [file, selector] of [
+    ['narrow.css', '.sidebar__item--current'],
+    ['Shell.css', ".sheet__link[aria-current='page']"],
+  ]) {
+    const rule = block(file!, selector!);
+    expect(rule, `${file} ${selector}`).toMatch(/color:\s*var\(--text\)/);
+    expect(rule, `${file} ${selector}`).not.toMatch(/var\(--accent\)/);
+  }
+});
+
+test('AC-108.9 what enters takes 300ms: the day popover and the reduced-motion sheet', () => {
+  const text = (file: string) =>
+    Object.entries(sheets).find(([f]) => f.endsWith(file))![1];
+  const day = /\.calendar__day \{[^}]*transition[^}]*\}/.exec(
+    text('CalendarView.css'),
+  )![0];
+  expect(day).toMatch(/--speed-enter/);
+  expect(day).not.toMatch(/--speed-leave/);
+  const reduced = text('Shell.css').split('prefers-reduced-motion: reduce')[1]!;
+  expect(reduced.split('}')[0]).toMatch(/opacity var\(--speed-enter\)/);
+});
