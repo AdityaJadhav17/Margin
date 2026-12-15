@@ -233,7 +233,7 @@ test('AC-82.6 search does not look inside a locked note', async () => {
     '4412',
   );
 
-  expect(screen.getByText('No Results')).toBeVisible();
+  expect(screen.getByText('No results')).toBeVisible();
 });
 
 test('AC-83.2 the passcode fields ask the browser not to save the passcode', async () => {
@@ -305,7 +305,7 @@ describe('US-86 changing the passcode', () => {
     await fill(user, PASSCODE, 'sesame99');
 
     expect(await screen.findByRole('status')).toHaveTextContent(
-      'Passcode changed.',
+      'Passcode changed',
     );
     const [made, resealed] = onRekey.mock.calls[0]!;
     const key = await unlock(made, 'sesame99');

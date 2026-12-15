@@ -46,19 +46,19 @@ test('AC-69.1 New goal and New course sit on the title row, at its end, unfilled
   }
 });
 
-test('AC-69.2 controls take the small corner and containers the large one', async ({
+test('AC-108.7 controls take the small corner and containers the large one', async ({
   page,
 }) => {
   await page.goto('/');
   await add(page, 'Rent', 1);
 
-  expect(await radius(page, 'form')).toBe('10px');
+  expect(await radius(page, 'form')).toBe('12px');
   await nav(page, 'Data').click();
   expect(
     await page
       .getByRole('button', { name: 'Export calendar', exact: true })
       .evaluate((el) => getComputedStyle(el).borderTopLeftRadius),
-  ).toBe('6px');
+  ).toBe('8px');
 
   await nav(page, 'Courses').click();
   await page.getByLabel('Course name', { exact: true }).fill('CSE 120');
@@ -68,7 +68,7 @@ test('AC-69.2 controls take the small corner and containers the large one', asyn
       .getByRole('listitem')
       .filter({ has: page.getByRole('heading', { name: 'CSE 120' }) })
       .evaluate((el) => getComputedStyle(el).borderTopLeftRadius),
-  ).toBe('10px');
+  ).toBe('12px');
 });
 
 test('AC-69.4 the undo button and a calendar item press in', async ({

@@ -22,7 +22,7 @@
   align-items: center;
   margin: 0 0 var(--space-3);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .course__details {
@@ -57,7 +57,7 @@
   flex: none;
   width: 2rem;
   height: 2rem;
-  margin: -6px -8px 0 0;
+  margin: -8px -8px 0 0;
   padding: 0;
   border: 0;
   border-radius: var(--radius);
@@ -67,8 +67,8 @@
   line-height: 1;
   color: var(--text-muted);
   transition:
-    background-color var(--speed) ease,
-    scale 160ms var(--ease-out);
+    background-color var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 .card__more:active {

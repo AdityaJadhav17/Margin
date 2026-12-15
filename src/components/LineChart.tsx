@@ -127,9 +127,22 @@ export default function LineChart({
               x2={WIDTH - PAD}
               y2={HEIGHT - PAD}
             />
-            {segments.map((points) => (
-              <polyline className="chart__line" key={points} points={points} />
-            ))}
+            {segments.map((points) => {
+              const first = points.split(' ')[0]!.split(',')[0];
+              const last = points
+                .slice(points.lastIndexOf(' ') + 1)
+                .split(',')[0];
+              return (
+                <g key={points}>
+                  {/* AC-108.8. The area under the line, closed to the floor. */}
+                  <path
+                    className="chart__fill"
+                    d={`M${points.replaceAll(' ', 'L')}L${last},${HEIGHT - PAD}L${first},${HEIGHT - PAD}Z`}
+                  />
+                  <polyline className="chart__line" points={points} />
+                </g>
+              );
+            })}
             {/* A single reading has no line to draw, so it needs a mark. */}
             {segments.length === 0 &&
               dots.map(({ value, index }) => (

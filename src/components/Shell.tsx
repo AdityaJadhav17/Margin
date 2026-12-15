@@ -189,7 +189,7 @@ export default function Shell({
             aria-label="Add a deadline"
             onClick={() => setSheet('add')}
           >
-            <Icon path={PLUS} size={26} weight={2.2} />
+            <Icon path={PLUS} size={22} />
           </button>
         )}
       </div>
@@ -260,8 +260,8 @@ export default function Shell({
 /** A 24px-grid icon, drawn inline so nothing is fetched. Decorative. */
 export function Icon({
   path,
-  size = 16,
-  weight = 1.8,
+  size = 18,
+  weight = 1.5,
 }: {
   path: string;
   size?: number;

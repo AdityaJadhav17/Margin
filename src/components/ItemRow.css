@@ -11,9 +11,9 @@
   align-items: center;
   gap: 2px var(--space-3);
   min-height: 36px;
-  padding: 6px var(--space-2);
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius);
-  transition: background var(--speed) ease;
+  transition: background var(--speed) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -34,22 +34,22 @@
 
 /* AC-57.7. High priority reads heavier, not louder. */
 .item--high .item__title {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .item__done {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   padding: 0;
   font-size: 0;
   background: transparent;
   border: 1.5px solid var(--text-muted);
   border-radius: 50%;
   transition:
-    border-color var(--speed) ease,
-    background var(--speed) ease,
-    scale 160ms var(--ease-out);
+    border-color var(--speed) var(--ease-out),
+    background var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 /* US-47. Press feedback, the one motion allowed even on frequent actions. */
@@ -96,9 +96,9 @@
   order: 1;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   min-width: 0;
-  padding-left: calc(18px + var(--space-3));
+  padding-left: calc(20px + var(--space-3));
   font-size: 0.8125rem;
   white-space: nowrap;
   color: var(--text-muted);
@@ -108,7 +108,7 @@
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 /* AC-57.8. One colour per course, in the order the courses were added. */
@@ -232,7 +232,7 @@
 
 .item--finishing .item__check {
   display: block;
-  transition: scale 180ms var(--ease-out);
+  transition: scale var(--speed) var(--ease-out);
 }
 
 @starting-style {

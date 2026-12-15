@@ -1281,7 +1281,13 @@ describe('US-54 ten upcoming at a time', () => {
     expect(doneControls()).toHaveLength(10);
     expect(screen.getByText('Day 9')).toBeVisible();
     expect(screen.queryByText('Day 10')).toBeNull();
-    expect(screen.getByText('Showing 10 of 12 upcoming.')).toBeVisible();
+    expect(screen.getByText('Showing 10 of 12 upcoming')).toBeVisible();
+  });
+
+  test('AC-108.4 the more line ends without a full stop', () => {
+    renderItems(twelve());
+
+    expect(screen.getByText('Showing 10 of 12 upcoming')).toBeVisible();
   });
 
   test('AC-54.2 overdue items are all shown and do not use up the ten', () => {

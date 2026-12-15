@@ -48,7 +48,7 @@
   margin: 0 0 var(--space-1);
   padding: 0 var(--space-3);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .notes__rows {
@@ -70,8 +70,8 @@
   border: 0;
   border-radius: var(--radius);
   transition:
-    background var(--speed) ease,
-    scale 160ms var(--ease-out);
+    background var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 .note-row:active {
@@ -85,13 +85,13 @@
 }
 
 .note-row[aria-current='true'] {
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--text) 12%, transparent);
 }
 
 .note-row__title {
   overflow: hidden;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -163,9 +163,9 @@
   border: 0;
   border-radius: var(--radius);
   transition:
-    color var(--speed) ease,
-    background var(--speed) ease,
-    scale 160ms var(--ease-out);
+    color var(--speed) var(--ease-out),
+    background var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 /* The one action on the page, in the accent, as Apple's compose button is.
@@ -211,7 +211,7 @@
 
 .notes__editor::first-line {
   font-size: 1.625rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
@@ -252,7 +252,7 @@
   background: none;
   border: 0;
   border-radius: var(--radius);
-  transition: scale 160ms var(--ease-out);
+  transition: scale var(--speed) var(--ease-out);
 }
 
 .notes__text-tool:active {
@@ -365,7 +365,7 @@
 /* apple-design: the note arrives from the side it goes back to. */
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
   .notes--reading .notes__page {
-    animation: notes-push 350ms var(--drawer);
+    animation: notes-push var(--speed-enter) var(--ease-out);
   }
 }
 

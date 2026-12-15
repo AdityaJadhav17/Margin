@@ -2,8 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './clock';
 
-const LIGHT_BG = 'rgb(250, 250, 250)';
-const DARK_BG = 'rgb(20, 20, 21)';
+const LIGHT_BG = 'rgb(250, 250, 247)';
+const DARK_BG = 'rgb(21, 21, 19)';
 
 function background(page: Page) {
   return page.evaluate(() => getComputedStyle(document.body).backgroundColor);

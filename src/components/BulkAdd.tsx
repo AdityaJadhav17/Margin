@@ -39,7 +39,7 @@ export default function BulkAdd({ onAdd, onClose }: BulkAddProps) {
         />
         {/* A strict format has to say what it is, or it is just a rejection. */}
         <p className="bulk__format">
-          One per line: a date, an optional time, then the title.
+          One per line: a date, an optional time, then the title
           <br />
           <code>2026-10-03 Read chapter 4</code>
           <br />

@@ -55,7 +55,7 @@ test('AC-86.2 and AC-86.3 after a typo, the change goes through, and only the ne
   await label(page, 'Current passcode').fill('hunter22');
   await page.getByRole('button', { name: 'Change', exact: true }).click();
   await expect(
-    page.getByRole('status').getByText('Passcode changed.'),
+    page.getByRole('status').getByText('Passcode changed'),
   ).toBeVisible();
 
   await page.reload();

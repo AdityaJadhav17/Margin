@@ -10,6 +10,11 @@
  * Last in the cascade, so each rule only has to say what changes.
  */
 @media (forced-colors: active) {
+  /* AC-108.8. The shade would turn solid in system colours; the line stays. */
+  .chart__fill {
+    display: none;
+  }
+
   /* AC-72.1. "This one": the current tab, filter, mood, today, a ticked
      circle, and the current view in More. */
   .sidebar__item--current,

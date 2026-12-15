@@ -179,7 +179,13 @@ test('AC-80.5 a search with no match says so', async () => {
     'zebra',
   );
 
-  expect(screen.getByText('No Results')).toBeVisible();
+  expect(screen.getByText('No results')).toBeVisible();
+});
+
+test('AC-108.4 an empty list says so without a full stop', () => {
+  renderNotes({ notes: [] });
+
+  expect(screen.getByText('No notes yet', { exact: true })).toBeVisible();
 });
 
 test('AC-80.6 Delete removes the open note', async () => {
@@ -221,6 +227,6 @@ test('AC-80.8 an open note has a way back to the list', () => {
 test('AC-80.1 with no notes the list says so', () => {
   renderNotes({ notes: [] });
 
-  expect(screen.getByText('No notes yet.')).toBeVisible();
+  expect(screen.getByText('No notes yet')).toBeVisible();
   expect(screen.queryByRole('textbox', { name: 'Note' })).toBeNull();
 });

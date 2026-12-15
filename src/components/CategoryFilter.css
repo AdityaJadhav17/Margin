@@ -20,16 +20,16 @@
   min-height: var(--control-small);
   padding: 0 var(--space-3);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text-muted);
   font: inherit;
   font-size: 0.75rem;
   cursor: pointer;
   transition:
-    border-color var(--speed) ease,
-    color var(--speed) ease,
-    scale 160ms var(--ease-out);
+    border-color var(--speed) var(--ease-out),
+    color var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 /* US-47. Press feedback, the one motion allowed even on frequent actions. */
@@ -43,20 +43,20 @@
   }
 }
 
-/* The one in force reads as chosen without relying on colour alone: it is the
-   only one that is filled. */
+/* The one in force reads as chosen without relying on colour alone: it takes
+   an ink outline. */
 .filter__option--current {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
+  border-color: var(--text);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
 }
 
 .filter__select {
   min-height: var(--control-small);
   padding: 0 var(--space-2);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text-muted);
   font: inherit;

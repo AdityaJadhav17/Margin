@@ -4,7 +4,7 @@
   margin: 0 0 var(--space-3);
   font-size: 1rem;
   /* US-49. Headings tighten a little; body text stays at zero. */
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* AC-61.2. One segmented control: joined, sharing borders, rounded only at
@@ -26,9 +26,9 @@
   border: 1px solid var(--border);
   border-radius: 0;
   transition:
-    border-color var(--speed) ease,
-    background var(--speed) ease,
-    scale 160ms var(--ease-out);
+    border-color var(--speed) var(--ease-out),
+    background var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 /* US-47. Press feedback, the one motion allowed even on frequent actions. */
@@ -70,7 +70,7 @@
 .reflections__heading {
   margin: var(--space-5) 0 var(--space-2);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   /* AC-62.4. One section heading everywhere: sentence case, body ink. */
   color: var(--text);
 }

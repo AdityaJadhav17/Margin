@@ -45,7 +45,7 @@ test('AC-97.1 a locked note deleted before the passcode changed does not come ba
   await expect(page.getByText(/Deleted/)).toBeVisible();
 
   await change(page, 'hunter22', 'sesame99');
-  await expect(page.getByText('Passcode changed.')).toBeVisible();
+  await expect(page.getByText('Passcode changed')).toBeVisible();
 
   await page.locator('body').click({ position: { x: 1, y: 1 } });
   await page.keyboard.press('u');

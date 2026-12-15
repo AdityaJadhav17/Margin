@@ -317,7 +317,7 @@ export default function App() {
               </button>
               <p className="data__what">
                 Your open deadlines as an .ics for your phone, whose calendar
-                then does the reminding.
+                then does the reminding
               </p>
             </div>
           </section>
@@ -338,7 +338,7 @@ export default function App() {
                   onChange={handleImportFile}
                 />
               </label>
-              <p className="data__what">A file made by Export.</p>
+              <p className="data__what">A file made by Export</p>
             </div>
             <CalendarFileImport
               items={db.items}
@@ -355,7 +355,7 @@ export default function App() {
                 Paste a list
               </button>
               <p className="data__what">
-                One line each: a date, an optional time, then the title.
+                One line each: a date, an optional time, then the title
               </p>
             </div>
             {pasting && (

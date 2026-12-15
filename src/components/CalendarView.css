@@ -40,8 +40,8 @@
   font-family: inherit;
   cursor: pointer;
   transition:
-    border-color var(--speed) ease,
-    scale 160ms var(--ease-out);
+    border-color var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 /* US-47. Press feedback, the one motion allowed even on frequent actions. */
@@ -69,6 +69,12 @@
   font-weight: 500;
   color: var(--text-muted);
   text-align: left;
+}
+
+/* AC-108.6. A fixed table sizes columns from this header row, so the Week
+   column takes its narrow width here, not on the cells below. */
+.calendar__weekday:last-child {
+  width: 56px;
 }
 
 /* AC-63.1. Just the chevron, square. */
@@ -127,7 +133,8 @@
   display: block;
   margin-bottom: var(--space-1);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   /* AC-68.1. The month's own days in full ink, so the neighbours' muted
      numbers read as further away. */
   color: var(--text);
@@ -139,7 +146,7 @@
   place-items: center;
   width: 1.5rem;
   height: 1.5rem;
-  margin: -3px 0 1px -5px;
+  margin: -4px 0 1px -4px;
   border-radius: 50%;
   background: var(--accent);
   color: var(--on-accent);
@@ -150,9 +157,9 @@
   overflow: hidden;
   margin-bottom: 2px;
   padding: 2px var(--space-1);
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--text-muted);
   border-radius: 2px;
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
   font-size: 0.6875rem;
   line-height: 1.4;
   white-space: nowrap;
@@ -163,7 +170,7 @@
 /* AC-60.4. High priority reads bold, as it does on Home; the bar's colour
    belongs to the course now, so it no longer turns red. */
 .calendar__item--high {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .calendar__item--course-1 {
@@ -255,8 +262,8 @@
   background: var(--surface);
   color: var(--text);
   box-shadow:
-    0 8px 24px rgb(0 0 0 / 0.18),
-    0 2px 6px rgb(0 0 0 / 0.1);
+    0 8px 24px rgb(0 0 0 / 0.08),
+    0 2px 6px rgb(0 0 0 / 0.08);
 }
 
 /* The add form sits inside the popover's own card, so it drops its own. */
@@ -276,8 +283,26 @@
 }
 
 .calendar__day-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
   margin: 0;
   font-size: 1rem;
+}
+
+/* AC-108.8. The date in the margin, as on Home. */
+.calendar__day-number {
+  font-size: 1.625rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.calendar__day-words {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
 .calendar__day-holiday,
@@ -294,13 +319,14 @@
   padding: var(--space-1);
   border-bottom: 1px solid var(--border);
   font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
   text-align: center;
   vertical-align: middle;
   color: var(--text-muted);
 }
 
 .calendar__load--heavy {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--danger);
 }
 
@@ -330,13 +356,13 @@
 }
 
 /* AC-48.2, changed by US-53. The open day grows out of its cell: a fade and
-   a scale from 96%, 200ms, from the side nearest the cell. apple-design:
+   a scale from 96%, 300ms, from the side nearest the cell. apple-design:
    something opens from where you reached for it. */
 .calendar__day {
   transform-origin: left top;
   transition:
-    opacity 200ms var(--ease-out),
-    scale 200ms var(--ease-out);
+    opacity var(--speed-enter) var(--ease-out),
+    scale var(--speed-enter) var(--ease-out);
 }
 
 @starting-style {
@@ -401,7 +427,7 @@
 .calendar__day-done-title {
   margin: var(--space-3) 0 var(--space-1);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
 }
 

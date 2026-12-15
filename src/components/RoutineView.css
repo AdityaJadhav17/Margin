@@ -26,7 +26,7 @@
   min-height: 2.5rem;
   border-radius: var(--radius);
   padding: 0 var(--space-2);
-  transition: background var(--speed) ease;
+  transition: background var(--speed) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -86,8 +86,8 @@
   border-radius: var(--radius);
   opacity: 0;
   transition:
-    opacity var(--speed) ease,
-    background var(--speed) ease;
+    opacity var(--speed) var(--ease-out),
+    background var(--speed) var(--ease-out);
 }
 
 /* Delete shows on the line you are on, or point at; always on a touch
@@ -131,8 +131,8 @@
   border: 0;
   border-radius: var(--radius);
   transition:
-    color var(--speed) ease,
-    background var(--speed) ease;
+    color var(--speed) var(--ease-out),
+    background var(--speed) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {

@@ -29,7 +29,7 @@
 .bulk__heading {
   margin: var(--space-4) 0 var(--space-2);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   /* AC-62.4. One section heading everywhere: sentence case, body ink. */
   color: var(--text);
 }

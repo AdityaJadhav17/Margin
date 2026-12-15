@@ -103,8 +103,8 @@ test('AC-57.7 and AC-57.8 high priority reads bold, and courses keep their colou
     page
       .getByRole('button', { name: title, exact: true })
       .evaluate((el) => Number(getComputedStyle(el).fontWeight));
-  expect(await weight('Midterm')).toBeGreaterThanOrEqual(600);
-  expect(await weight('HW 1')).toBeLessThan(600);
+  // AC-108.5 supersedes the look: two weights, so high is heavier, not bold.
+  expect(await weight('Midterm')).toBeGreaterThan(await weight('HW 1'));
 
   // CSE 120 was added first, so it has the first colour, blue in light mode.
   // A span: US-67's check icon is hidden from screen readers too.

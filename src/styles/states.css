@@ -36,7 +36,7 @@
 
 .empty p:first-child {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text);
 }
 
@@ -74,8 +74,8 @@
   border-radius: var(--radius);
   font-weight: 500;
   transition:
-    opacity var(--speed) ease,
-    scale 160ms var(--ease-out);
+    opacity var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 /* US-47. Press feedback, the one motion allowed even on frequent actions. */
@@ -118,7 +118,7 @@
 
 .error p:first-child {
   margin-top: 0;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--danger);
 }
 
