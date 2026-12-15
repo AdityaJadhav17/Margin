@@ -60,7 +60,7 @@
   font-size: 0.9375rem;
   white-space: nowrap;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
-  animation: toast-leave 200ms ease 6s forwards;
+  animation: toast-leave var(--speed-leave) var(--ease-out) 6s forwards;
 }
 
 .toast__undo {

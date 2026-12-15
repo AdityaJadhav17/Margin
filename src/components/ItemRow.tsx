@@ -644,9 +644,9 @@ function foldAway(row: HTMLElement | null, delay: number): Animation | null {
       { height: '0px', opacity: 0, paddingBlock: '0px' },
     ],
     {
-      duration: 220,
+      duration: 200,
       delay,
-      easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
       fill: 'forwards',
     },
   );

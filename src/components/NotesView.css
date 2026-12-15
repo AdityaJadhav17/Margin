@@ -70,8 +70,8 @@
   border: 0;
   border-radius: var(--radius);
   transition:
-    background var(--speed) ease,
-    scale 160ms var(--ease-out);
+    background var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 .note-row:active {
@@ -163,9 +163,9 @@
   border: 0;
   border-radius: var(--radius);
   transition:
-    color var(--speed) ease,
-    background var(--speed) ease,
-    scale 160ms var(--ease-out);
+    color var(--speed) var(--ease-out),
+    background var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 /* The one action on the page, in the accent, as Apple's compose button is.
@@ -252,7 +252,7 @@
   background: none;
   border: 0;
   border-radius: var(--radius);
-  transition: scale 160ms var(--ease-out);
+  transition: scale var(--speed) var(--ease-out);
 }
 
 .notes__text-tool:active {
@@ -365,7 +365,7 @@
 /* apple-design: the note arrives from the side it goes back to. */
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
   .notes--reading .notes__page {
-    animation: notes-push 350ms var(--drawer);
+    animation: notes-push var(--speed-enter) var(--ease-out);
   }
 }
 

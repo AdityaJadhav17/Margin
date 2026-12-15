@@ -78,9 +78,9 @@
   border: none;
   border-radius: var(--radius);
   transition:
-    color var(--speed) ease,
-    background var(--speed) ease,
-    scale 160ms var(--ease-out);
+    color var(--speed) var(--ease-out),
+    background var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 /* US-47. Press feedback, the one motion allowed even on frequent actions. */
@@ -170,9 +170,9 @@
   box-shadow: 0 -8px 32px rgb(0 0 0 / 0.08);
   translate: 0 100%;
   transition:
-    translate 300ms var(--drawer),
-    display 300ms allow-discrete,
-    overlay 300ms allow-discrete;
+    translate var(--speed-enter) var(--ease-out),
+    display var(--speed-enter) allow-discrete,
+    overlay var(--speed-enter) allow-discrete;
 }
 
 .sheet:popover-open {
@@ -189,9 +189,9 @@
 .sheet::backdrop {
   background: rgb(0 0 0 / 0);
   transition:
-    background 300ms ease,
-    display 300ms allow-discrete,
-    overlay 300ms allow-discrete;
+    background var(--speed-enter) var(--ease-out),
+    display var(--speed-enter) allow-discrete,
+    overlay var(--speed-enter) allow-discrete;
 }
 
 .sheet:popover-open::backdrop {
@@ -210,9 +210,9 @@
     translate: none;
     opacity: 0;
     transition:
-      opacity 200ms ease,
-      display 200ms allow-discrete,
-      overlay 200ms allow-discrete;
+      opacity var(--speed-leave) var(--ease-out),
+      display var(--speed-leave) allow-discrete,
+      overlay var(--speed-leave) allow-discrete;
   }
 
   .sheet:popover-open {
@@ -251,8 +251,8 @@
   font-size: 1rem;
   text-align: left;
   transition:
-    background var(--speed) ease,
-    scale 160ms var(--ease-out);
+    background var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 .sheet__link:active,
@@ -304,7 +304,7 @@
 .calendar__date,
 .calendar__more,
 .trends__summary {
-  transition: scale 160ms var(--ease-out);
+  transition: scale var(--speed) var(--ease-out);
 }
 
 .toast__undo:active,

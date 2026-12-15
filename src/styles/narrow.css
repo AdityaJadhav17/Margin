@@ -113,7 +113,7 @@
     background: var(--accent);
     color: var(--on-accent);
     box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
-    transition: scale 160ms var(--ease-out);
+    transition: scale var(--speed) var(--ease-out);
   }
 
   .sidebar__add:active {

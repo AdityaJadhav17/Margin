@@ -13,7 +13,7 @@
   min-height: 36px;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius);
-  transition: background var(--speed) ease;
+  transition: background var(--speed) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -47,9 +47,9 @@
   border: 1.5px solid var(--text-muted);
   border-radius: 50%;
   transition:
-    border-color var(--speed) ease,
-    background var(--speed) ease,
-    scale 160ms var(--ease-out);
+    border-color var(--speed) var(--ease-out),
+    background var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 /* US-47. Press feedback, the one motion allowed even on frequent actions. */
@@ -232,7 +232,7 @@
 
 .item--finishing .item__check {
   display: block;
-  transition: scale 180ms var(--ease-out);
+  transition: scale var(--speed) var(--ease-out);
 }
 
 @starting-style {

@@ -169,3 +169,46 @@ test('AC-108.5 two weights, and tabular figures', () => {
     );
   }
 });
+
+test('AC-108.9 one easing curve and three durations', () => {
+  for (const [file, text] of Object.entries(sheets)) {
+    for (const [, value] of text.matchAll(
+      /(?:transition|animation)(?:-duration|-timing-function)?:\s*([^;]+);/g,
+    )) {
+      for (const [ms] of value!.matchAll(/\b\d+m?s\b/g)) {
+        // The toast's 6s wait is a delay, not a movement.
+        if (ms === '6s') continue;
+        expect(['150ms', '200ms', '300ms'], `${file} ${ms}`).toContain(ms);
+      }
+      // Tokens are fine; only literal curves are not.
+      const literal = value!.replace(/var\([^)]*\)/g, '');
+      expect(literal, `${file} curve`).not.toMatch(
+        /\bease(?:-in|-out|-in-out)?\b|cubic-bezier/,
+      );
+      expect(value, `${file} curve`).not.toMatch(/var\(--drawer\)/);
+    }
+  }
+});
+
+const scripts = import.meta.glob(
+  ['../**/*.ts', '../**/*.tsx', '!../**/*.test.*'],
+  {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  },
+) as Record<string, string>;
+
+test('AC-108.9 script-side motion uses the same curve and durations', () => {
+  for (const [file, text] of Object.entries(scripts)) {
+    for (const [options] of text.matchAll(/\{[^{}]*\beasing:[^{}]*\}/g)) {
+      const easing = /\beasing:\s*'([^']*)'/.exec(options)?.[1];
+      expect(
+        ['cubic-bezier(0.22, 1, 0.36, 1)', 'linear'],
+        `${file} easing`,
+      ).toContain(easing);
+      const ms = /\bduration:\s*(\d+)/.exec(options)?.[1];
+      if (ms) expect(['150', '200', '300'], `${file} duration`).toContain(ms);
+    }
+  }
+});

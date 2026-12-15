@@ -45,7 +45,7 @@
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  transition: border-color var(--speed) ease;
+  transition: border-color var(--speed) var(--ease-out);
 }
 
 /* AC-62.3. A one-line field stands as tall as the button beside it. */
@@ -75,8 +75,8 @@
   border-radius: var(--radius);
   font-weight: 500;
   transition:
-    opacity var(--speed) ease,
-    scale 160ms var(--ease-out);
+    opacity var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 /* US-47. Press feedback, the one motion allowed even on frequent actions. */

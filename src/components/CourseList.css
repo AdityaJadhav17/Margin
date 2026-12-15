@@ -67,8 +67,8 @@
   line-height: 1;
   color: var(--text-muted);
   transition:
-    background-color var(--speed) ease,
-    scale 160ms var(--ease-out);
+    background-color var(--speed) var(--ease-out),
+    scale var(--speed) var(--ease-out);
 }
 
 .card__more:active {

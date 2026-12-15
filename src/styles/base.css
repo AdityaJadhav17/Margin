@@ -57,20 +57,20 @@
   --control: 2.25rem;
   --control-small: 1.75rem;
   --speed: 150ms;
+  --speed-leave: 200ms;
+  --speed-enter: 300ms;
 
   /*
    * US-47. Motion, from review-animations' standards: a strong ease-out for
    * anything pressed, entering or leaving, and how far those move. Hover and
-   * colour changes keep plain ease. Reduced motion zeroes the distances in
+   * colour changes share it. Reduced motion zeroes the distances in
    * styles/motion.css and leaves the colour changes alone.
    */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --press-scale: 0.97;
   --rise: 4px;
   /* US-53. Where a popover grows from. */
   --pop-scale: 0.96;
-  /* AC-66.4. The iOS sheet curve: fast out of the gate, a long soft landing. */
-  --drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /*
