@@ -137,3 +137,67 @@ test('AC-110.2 the weekday row keeps the page-title gap, Week stays in line, a m
   await openCalendar(page);
   expect((await box(page, '.calendar__grid')).y).toBe(fresh);
 });
+
+test('AC-110.3 on a phone an overdue row reads title, course line, then Tomorrow and Drop', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/');
+  await page.evaluate(() => {
+    const at = new Date();
+    at.setDate(at.getDate() - 1);
+    const iso = at.toISOString();
+    localStorage.setItem(
+      'personal-tracker/v1',
+      JSON.stringify({
+        version: 11,
+        items: [
+          {
+            id: 'late',
+            title: 'Lab report 2',
+            dueAt: iso,
+            category: 'academic',
+            priority: 'normal',
+            status: 'open',
+            note: '',
+            createdAt: iso,
+            changedAt: iso,
+            completedAt: null,
+            goalId: null,
+            courseId: 'c1',
+            repeat: 'none',
+            repeatDay: null,
+            parentId: null,
+          },
+        ],
+        goals: [],
+        courses: [
+          {
+            id: 'c1',
+            name: 'MATH 221',
+            meetingLocation: '',
+            professorEmail: '',
+            officeHours: '',
+            createdAt: iso,
+            changedAt: iso,
+          },
+        ],
+        reflections: [],
+        notes: [],
+        lastBackupAt: null,
+        lock: null,
+        tasks: [],
+        deleted: [],
+      }),
+    );
+  });
+  await page.reload();
+  const title = await box(page, '.item__title');
+  const course = await box(page, '.item__meta');
+  const tomorrow = await page
+    .getByRole('button', { name: /^Move .* to tomorrow$/ })
+    .boundingBox();
+  if (!tomorrow) throw new Error('no Tomorrow button');
+  expect(title.y + title.height).toBeLessThanOrEqual(course.y);
+  expect(course.y + course.height).toBeLessThanOrEqual(tomorrow.y);
+});

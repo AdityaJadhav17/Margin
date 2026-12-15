@@ -146,6 +146,12 @@
   .item__due {
     font-size: 0.75rem;
   }
+
+  /* AC-110.3. Tomorrow and Drop follow the course line, indented to it. */
+  .item__triage {
+    order: 2;
+    padding-left: calc(20px + var(--space-3));
+  }
 }
 
 @media (max-width: 700px) and (prefers-reduced-transparency: reduce) {
