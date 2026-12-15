@@ -87,7 +87,7 @@
   /* The tab you are on: the accent on its text, as iOS tints the tab. */
   .sidebar__item--current {
     color: var(--accent);
-    font-weight: 600;
+    font-weight: 500;
   }
 
   /* AC-58.2's dot, on the icon's shoulder rather than at the row's end. */

@@ -112,6 +112,17 @@ body {
   line-height: 1.5;
 }
 
+/* AC-108.5. Two weights: the browser's bold is not one of them. */
+h1,
+h2,
+h3,
+h4,
+strong,
+b,
+th {
+  font-weight: 500;
+}
+
 /* Keyboard users get a ring, mouse users do not. Never outline: none. */
 :focus-visible {
   outline: 2px solid var(--accent);

@@ -70,7 +70,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--bg) 16%, transparent);
   color: inherit;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 @media (hover: hover) and (pointer: fine) {

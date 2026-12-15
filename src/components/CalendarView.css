@@ -127,7 +127,8 @@
   display: block;
   margin-bottom: var(--space-1);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   /* AC-68.1. The month's own days in full ink, so the neighbours' muted
      numbers read as further away. */
   color: var(--text);
@@ -163,7 +164,7 @@
 /* AC-60.4. High priority reads bold, as it does on Home; the bar's colour
    belongs to the course now, so it no longer turns red. */
 .calendar__item--high {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .calendar__item--course-1 {
@@ -294,13 +295,14 @@
   padding: var(--space-1);
   border-bottom: 1px solid var(--border);
   font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
   text-align: center;
   vertical-align: middle;
   color: var(--text-muted);
 }
 
 .calendar__load--heavy {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--danger);
 }
 
@@ -401,7 +403,7 @@
 .calendar__day-done-title {
   margin: var(--space-3) 0 var(--space-1);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-muted);
 }
 

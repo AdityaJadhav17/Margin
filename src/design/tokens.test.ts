@@ -128,3 +128,29 @@ test('AC-108.2 where you are is marked in ink, not the accent', () => {
     new RegExp(String.raw`--${name}:\s*([^;]+);`).exec(css)![1];
   expect(value('sidebar-current')).toBe(value('text'));
 });
+
+/** AC-108.5. Selectors that hold figures read against each other. */
+const FIGURES: [string, string][] = [
+  ['Dashboard.css', '.day__number'],
+  ['ItemRow.css', '.item__due'],
+  ['CalendarView.css', '.calendar__date'],
+  ['CalendarView.css', '.calendar__load'],
+  ['TrendsView.css', '.chart__scale'],
+  ['TrendsView.css', '.chart__dates'],
+  ['GoalList.css', '.goal__count'],
+];
+
+test('AC-108.5 two weights, and tabular figures', () => {
+  for (const [file, text] of Object.entries(sheets)) {
+    for (const [, weight] of text.matchAll(/font-weight:\s*(\d+)/g)) {
+      expect(['400', '500'], `${file} font-weight ${weight}`).toContain(weight);
+    }
+  }
+  for (const [name, selector] of FIGURES) {
+    const text = Object.entries(sheets).find(([f]) => f.endsWith(name))![1];
+    const block = text.split(selector + ' {')[1]?.split('}')[0] ?? '';
+    expect(block, `${name} ${selector}`).toMatch(
+      /font-variant-numeric:\s*tabular-nums/,
+    );
+  }
+});

@@ -8,7 +8,7 @@
 .data__heading {
   margin: 0 0 var(--space-2);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* US-40. It only appears when there is something worth doing about it, so

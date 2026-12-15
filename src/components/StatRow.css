@@ -7,7 +7,7 @@
 .today__date {
   margin: 0;
   font-size: 1.625rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.15;
   /* US-49. apple-design: large text reads loose; tighten it as it grows. */
   letter-spacing: -0.02em;
@@ -58,7 +58,7 @@
 
   .today__bar strong {
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .today__bar span {

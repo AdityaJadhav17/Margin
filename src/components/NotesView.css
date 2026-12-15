@@ -48,7 +48,7 @@
   margin: 0 0 var(--space-1);
   padding: 0 var(--space-3);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .notes__rows {
@@ -91,7 +91,7 @@
 .note-row__title {
   overflow: hidden;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -211,7 +211,7 @@
 
 .notes__editor::first-line {
   font-size: 1.625rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
