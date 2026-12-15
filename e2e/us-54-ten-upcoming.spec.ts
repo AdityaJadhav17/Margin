@@ -59,7 +59,7 @@ test('AC-54.1 Home shows every overdue item and the next ten, and a reload shows
   await expect(page.getByText('Missed quiz', { exact: true })).toBeVisible();
   await expect(page.getByText('Reading 10', { exact: true })).toBeVisible();
   await expect(page.getByText('Reading 11', { exact: true })).toHaveCount(0);
-  await expect(page.getByText('Showing 10 of 12 upcoming.')).toBeVisible();
+  await expect(page.getByText('Showing 10 of 12 upcoming')).toBeVisible();
 
   await page.getByRole('button', { name: 'Show 2 more', exact: true }).click();
   await expect(rows(page)).toHaveCount(14);

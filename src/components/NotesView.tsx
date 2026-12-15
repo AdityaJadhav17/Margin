@@ -290,7 +290,7 @@ export default function NotesView({
 
           {listed.length === 0 ? (
             <p className="notes__empty">
-              {notes.length === 0 ? 'No notes yet.' : 'No Results'}
+              {notes.length === 0 ? 'No notes yet' : 'No results'}
             </p>
           ) : (
             groupNotes(listed, now).map((group, index) => (
@@ -358,7 +358,7 @@ export default function NotesView({
                 keySalt.current = result.lock.salt;
                 setKey(result.key);
                 setAsking(null);
-                setNotice('Passcode changed.');
+                setNotice('Passcode changed');
                 return null;
               }}
             />
@@ -446,7 +446,7 @@ export default function NotesView({
                   />
                 ) : asking === 'confirm' ? (
                   <Passcode
-                    intro="Enter your passcode to lock this note."
+                    intro="Enter your passcode to lock this note"
                     action="Continue"
                     onCancel={() => setAsking(null)}
                     onSubmit={async (passcode) => {
@@ -481,7 +481,7 @@ export default function NotesView({
                   )
                 ) : (
                   <Passcode
-                    intro="This note is locked."
+                    intro="This note is locked"
                     action="Open"
                     onSubmit={async (passcode) => {
                       const opens = await unlock(lock!, passcode);

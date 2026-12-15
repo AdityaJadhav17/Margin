@@ -2213,7 +2213,7 @@ test('AC-86.3 a changed passcode is the only one that opens locked notes after a
   await user.type(screen.getByLabelText('New passcode'), 'sesame99');
   await user.type(screen.getByLabelText('Confirm passcode'), 'sesame99');
   await user.click(screen.getByRole('button', { name: 'Change' }));
-  await screen.findByText('Passcode changed.');
+  await screen.findByText('Passcode changed');
 
   const after = localStorage.getItem('personal-tracker/v1')!;
   expect(after).not.toBe(before);

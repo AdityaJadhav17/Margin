@@ -15,7 +15,7 @@ test('AC-80.2, AC-80.3 and AC-80.7 a note written in Notes is there after a relo
 }) => {
   await page.goto('/');
   await nav(page, 'Notes').click();
-  await expect(page.getByText('No notes yet.')).toBeVisible();
+  await expect(page.getByText('No notes yet')).toBeVisible();
 
   await page.getByRole('button', { name: 'New note', exact: true }).click();
   await expect(editor(page)).toBeFocused();
@@ -47,7 +47,7 @@ test('AC-80.6 a deleted note comes back with Undo', async ({ page }) => {
   await page.keyboard.type('Ask landlord');
 
   await page.getByRole('button', { name: 'Delete note', exact: true }).click();
-  await expect(page.getByText('No notes yet.')).toBeVisible();
+  await expect(page.getByText('No notes yet')).toBeVisible();
 
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   await expect(

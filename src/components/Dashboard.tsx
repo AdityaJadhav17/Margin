@@ -185,8 +185,8 @@ export default function Dashboard({
       {coming.length > UPCOMING && (
         <p className="group__more">
           {showAll
-            ? `Showing all ${coming.length} upcoming.`
-            : `Showing ${UPCOMING} of ${coming.length} upcoming.`}{' '}
+            ? `Showing all ${coming.length} upcoming`
+            : `Showing ${UPCOMING} of ${coming.length} upcoming`}{' '}
           <button
             className="prompt__button prompt__button--quiet"
             type="button"
