@@ -96,11 +96,12 @@
   text-overflow: ellipsis;
 }
 
-/* AC-81.2. The pin before a pinned title, in the accent. */
+/* AC-81.2, AC-110.1. The pin before a pinned title, muted: the accent is for
+   the one thing pressed. */
 .note-row__title .sidebar__icon {
   margin-right: var(--space-1);
   vertical-align: -1px;
-  color: var(--accent);
+  color: var(--text-muted);
 }
 
 /* Apple's second line: when, in ink, then the preview, quieter. */
@@ -168,9 +169,13 @@
     scale var(--speed) var(--ease-out);
 }
 
-/* The one action on the page, in the accent, as Apple's compose button is.
-   AC-81.1: a pinned note's pin is lit the same way. */
-.notes__head .notes__tool,
+/* AC-110.1. The header's new-note icon is ink, like every page's header
+   controls; its hover is the base rule's ink and 6% wash.
+   AC-81.1: a lit pin or lock in the page bar keeps the accent. */
+.notes__head .notes__tool {
+  color: var(--text);
+}
+
 .notes__tool--on {
   color: var(--accent);
 }
@@ -185,7 +190,6 @@
     background: color-mix(in srgb, var(--text) 6%, transparent);
   }
 
-  .notes__head .notes__tool:hover,
   .notes__tool--on:hover {
     color: var(--accent);
   }
@@ -231,6 +235,7 @@
 
 .notes__head-tools .notes__text-tool {
   margin-right: 0;
+  color: var(--text);
 }
 
 /* AC-86.3. A quiet line in the page, where the form was. */

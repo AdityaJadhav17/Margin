@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import NotesView from './NotesView';
+import css from './NotesView.css?raw';
 import type { Note } from '../domain/types';
 
 // Monday 28 September 2026, 3pm local.
@@ -229,4 +230,25 @@ test('AC-80.1 with no notes the list says so', () => {
 
   expect(screen.getByText('No notes yet')).toBeVisible();
   expect(screen.queryByRole('textbox', { name: 'Note' })).toBeNull();
+});
+
+// The colour a rule sets on a selector: the last declaration wins.
+function colourOf(selector: string): string | undefined {
+  const colours = [
+    ...css.replace(/\/\*[^]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g),
+  ]
+    .filter(([, list = '']) =>
+      list.split(',').some((s) => s.trim() === selector),
+    )
+    .map(([, , body = '']) => /(?:^|[;\s])color:\s*([^;]+)/.exec(body)?.[1]);
+  return colours.filter(Boolean).pop();
+}
+
+test('AC-110.1 the header controls are ink, the list pin and lock are muted', () => {
+  expect(colourOf('.notes__head-tools .notes__text-tool')).toBe('var(--text)');
+  expect(colourOf('.notes__head .notes__tool')).toBe('var(--text)');
+  expect(colourOf('.note-row__title .sidebar__icon')).toBe('var(--text-muted)');
+  // The page bar keeps the accent: Remove lock and a lit pin or lock.
+  expect(colourOf('.notes__text-tool')).toBe('var(--accent)');
+  expect(colourOf('.notes__tool--on')).toBe('var(--accent)');
 });
