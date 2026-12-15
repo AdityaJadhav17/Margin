@@ -272,7 +272,7 @@ export default function NotesView({
               setReading(true);
             }}
           >
-            <Icon path={COMPOSE} size={20} />
+            <Icon path={COMPOSE} />
           </button>
         </div>
       </div>
@@ -308,12 +308,8 @@ export default function NotesView({
                         onClick={() => choose(note.id)}
                       >
                         <span className="note-row__title">
-                          {note.pinned && (
-                            <Icon path={PIN} size={12} weight={2.2} />
-                          )}
-                          {note.sealed && (
-                            <Icon path={LOCK} size={12} weight={2.2} />
-                          )}
+                          {note.pinned && <Icon path={PIN} size={12} />}
+                          {note.sealed && <Icon path={LOCK} size={12} />}
                           {titleOf(note.body)}
                         </span>
                         <span className="note-row__meta">
@@ -376,7 +372,7 @@ export default function NotesView({
                     aria-label="Back to notes"
                     onClick={() => setReading(false)}
                   >
-                    <Icon path={BACK} size={20} weight={2.2} />
+                    <Icon path={BACK} />
                     Notes
                   </button>
                   {/* AC-82.5. Only once the passcode has opened it. */}
@@ -402,7 +398,7 @@ export default function NotesView({
                         else setAsking('confirm');
                       }}
                     >
-                      <Icon path={LOCK} size={20} />
+                      <Icon path={LOCK} />
                     </button>
                   )}
                   {/* AC-81.1. Only a stored note can be pinned. */}
@@ -414,7 +410,7 @@ export default function NotesView({
                       title={open.pinned ? 'Unpin note' : 'Pin note'}
                       onClick={() => onPin(open.id)}
                     >
-                      <Icon path={PIN} size={20} />
+                      <Icon path={PIN} />
                     </button>
                   )}
                   <button
@@ -429,7 +425,7 @@ export default function NotesView({
                       setReading(false);
                     }}
                   >
-                    <Icon path={TRASH} size={20} />
+                    <Icon path={TRASH} />
                   </button>
                 </div>
                 {open && (
@@ -558,7 +554,7 @@ function Passcode({
 
   return (
     <form className="notes__lock" onSubmit={(event) => void submit(event)}>
-      <Icon path={LOCK} size={28} />
+      <Icon path={LOCK} />
       <p className="notes__lock-intro">{intro}</p>
       {change && (
         <>
