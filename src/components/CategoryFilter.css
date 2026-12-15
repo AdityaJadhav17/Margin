@@ -43,12 +43,12 @@
   }
 }
 
-/* The one in force reads as chosen without relying on colour alone: it is the
-   only one that is filled. */
+/* The one in force reads as chosen without relying on colour alone: it takes
+   an ink outline. */
 .filter__option--current {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
+  border-color: var(--text);
+  background: var(--surface);
+  color: var(--text);
   font-weight: 600;
 }
 

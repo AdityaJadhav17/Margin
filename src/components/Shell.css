@@ -101,7 +101,7 @@
   height: 6px;
   margin-left: auto;
   border-radius: 50%;
-  background: var(--sidebar-current);
+  background: var(--accent);
 }
 
 /* US-58. Every view opens with its name, in the size Home's date uses. */
@@ -158,7 +158,7 @@
   border-radius: 16px 16px 0 0;
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 -8px 32px rgb(0 0 0 / 0.18);
+  box-shadow: 0 -8px 32px rgb(0 0 0 / 0.08);
   translate: 0 100%;
   transition:
     translate 300ms var(--drawer),

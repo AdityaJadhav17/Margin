@@ -103,3 +103,28 @@ test('AC-108.1 every margin, padding, gap and offset is on a 4px grid', () => {
     }
   }
 });
+
+test('AC-108.2 the neutrals lean toward paper and ink', () => {
+  for (const name of NEUTRALS) {
+    for (const [, value] of css.matchAll(
+      new RegExp(String.raw`--${name}:\s*([^;]+);`, 'g'),
+    )) {
+      for (const [hex] of value!.matchAll(/#[0-9a-f]{6}/gi)) {
+        if (/^#(?:f{6}|0{6})$/i.test(hex)) continue;
+        const [r, g, b] = [1, 3, 5].map((i) =>
+          parseInt(hex.slice(i, i + 2), 16),
+        ) as [number, number, number];
+        expect(r >= g && g >= b, `--${name} ${hex} r>=g>=b`).toBe(true);
+        expect(r - b, `--${name} ${hex} warmth`).toBeGreaterThanOrEqual(2);
+        expect(r - b, `--${name} ${hex} warmth`).toBeLessThanOrEqual(6);
+      }
+    }
+  }
+});
+
+test('AC-108.2 where you are is marked in ink, not the accent', () => {
+  // Literal hex, so contrast.test.ts still checks the pair.
+  const value = (name: string) =>
+    new RegExp(String.raw`--${name}:\s*([^;]+);`).exec(css)![1];
+  expect(value('sidebar-current')).toBe(value('text'));
+});

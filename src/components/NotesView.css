@@ -85,7 +85,7 @@
 }
 
 .note-row[aria-current='true'] {
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--text) 12%, transparent);
 }
 
 .note-row__title {

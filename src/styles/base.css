@@ -13,14 +13,14 @@
 :root {
   color-scheme: light dark;
 
-  --bg: light-dark(#fafafa, #141415);
-  --surface: light-dark(#ffffff, #19191b);
+  --bg: light-dark(#fafaf7, #151513);
+  --surface: light-dark(#ffffff, #1b1b19);
   /* AC-62.2. Neutral ink; the accent is for what you can press. */
-  --text: light-dark(#171717, #ededed);
-  --text-muted: light-dark(#525252, #a1a1a6);
-  --border: light-dark(#e5e5e5, #2a2a2d);
+  --text: light-dark(#1c1b18, #edece8);
+  --text-muted: light-dark(#54534f, #a3a29e);
+  --border: light-dark(#e6e5e1, #2c2b28);
   --accent: light-dark(#0f766e, #2dd4bf);
-  --on-accent: light-dark(#ffffff, #141415);
+  --on-accent: light-dark(#ffffff, #151513);
   --accent-soft: light-dark(#e6f4f2, #163a37);
   --danger: light-dark(#b91c1c, #f87171);
   --danger-soft: light-dark(#fef2f2, #3a1c1c);
@@ -36,10 +36,11 @@
   --course-4: light-dark(#be185d, #f472b6);
 
   /* AC-62.1. The sidebar follows the theme, a shade off the page. */
-  --sidebar-bg: light-dark(#f4f4f5, #0f0f10);
-  --sidebar-text: light-dark(#404040, #d4d4d8);
-  --sidebar-current: light-dark(#0f766e, #2dd4bf);
-  --sidebar-current-bg: light-dark(#ffffff, #232325);
+  --sidebar-bg: light-dark(#f4f3f0, #10100e);
+  --sidebar-text: light-dark(#42413d, #d6d5d0);
+  /* AC-108.2: where you are is marked in ink, the same value as --text. */
+  --sidebar-current: light-dark(#1c1b18, #edece8);
+  --sidebar-current-bg: light-dark(#ffffff, #252422);
 
   /* AC-69.3. In rem, so the gaps grow with the text when Windows or the
      browser is set to larger type. At the default 16px they are 4 to 32px. */
@@ -80,8 +81,8 @@
  */
 @media (prefers-contrast: more) {
   :root {
-    --border: light-dark(#737373, #8a8a90);
-    --text-muted: light-dark(#404040, #d4d4d8);
+    --border: light-dark(#74736f, #8c8b86);
+    --text-muted: light-dark(#42413d, #d6d5d0);
   }
 }
 

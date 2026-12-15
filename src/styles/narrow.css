@@ -59,7 +59,7 @@
     background: color-mix(in srgb, var(--surface) 72%, transparent);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
     backdrop-filter: blur(24px) saturate(180%);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
   }
 
   .sidebar__item {
@@ -84,11 +84,9 @@
     height: 22px;
   }
 
-  /* The tab you are on: the accent on its soft tint, a pair the contrast
-     test already holds to 4.5:1. */
+  /* The tab you are on: the accent on its text, as iOS tints the tab. */
   .sidebar__item--current {
     color: var(--accent);
-    background: var(--accent-soft);
     font-weight: 600;
   }
 
@@ -113,7 +111,7 @@
     border-radius: 50%;
     background: var(--accent);
     color: var(--on-accent);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
     transition: scale 160ms var(--ease-out);
   }
 
