@@ -17,3 +17,69 @@ test('AC-69.2 two corner sizes: one for controls, one for containers', () => {
   expect(css).toMatch(/--radius:\s*6px;/);
   expect(css).toMatch(/--radius-card:\s*10px;/);
 });
+
+/** AC-107.1. The neutrals are grey; colour is left to the accent, courses and danger. */
+const NEUTRALS = [
+  'bg',
+  'surface',
+  'text',
+  'text-muted',
+  'border',
+  'on-accent',
+  'sidebar-bg',
+  'sidebar-text',
+  'sidebar-current-bg',
+];
+
+test('AC-107.1 every surface, border and text colour is a grey', () => {
+  for (const name of NEUTRALS) {
+    const declarations = [
+      ...css.matchAll(new RegExp(String.raw`--${name}:\s*([^;]+);`, 'g')),
+    ];
+    expect(declarations.length, `--${name} is declared`).toBeGreaterThan(0);
+    for (const [, value] of declarations) {
+      for (const [hex] of value!.matchAll(/#[0-9a-f]{6}/gi)) {
+        const [r, g, b] = [1, 3, 5].map((i) =>
+          parseInt(hex.slice(i, i + 2), 16),
+        );
+        expect(
+          Math.max(r!, g!, b!) - Math.min(r!, g!, b!),
+          `--${name} ${hex}`,
+        ).toBeLessThanOrEqual(6);
+      }
+    }
+  }
+});
+
+/** AC-107.2. Every style sheet, read as text. */
+const sheets = import.meta.glob('../**/*.css', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+/** AC-107.2. The type scale, in px at the default 16px root. */
+const SCALE = [11, 12, 13, 15, 16, 22, 26];
+
+test('AC-107.2 one type scale; no capitalised, tightened small or heavy text', () => {
+  for (const [file, text] of Object.entries(sheets)) {
+    for (const [, rem] of text.matchAll(/font-size:\s*([0-9.]+)rem/g)) {
+      expect(SCALE, `${file} font-size ${rem}rem`).toContain(Number(rem) * 16);
+    }
+    expect(text, `${file} text-transform`).not.toMatch(
+      /text-transform:\s*uppercase/,
+    );
+    for (const [, weight] of text.matchAll(/font-weight:\s*(\d+)/g)) {
+      expect(Number(weight), `${file} font-weight`).toBeLessThanOrEqual(600);
+    }
+    for (const block of text.split('}')) {
+      const size = /font-size:\s*([0-9.]+)rem/.exec(block)?.[1];
+      if (/letter-spacing:\s*-/.test(block) && size) {
+        expect(
+          Number(size),
+          `${file} tightened at ${size}rem`,
+        ).toBeGreaterThanOrEqual(1.5);
+      }
+    }
+  }
+});

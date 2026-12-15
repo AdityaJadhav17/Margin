@@ -133,7 +133,7 @@ test('AC-17.4 with nothing recorded it says so', async ({ page }) => {
   await page.goto('/');
   await goTo(page, 'Reflections');
 
-  await expect(page.getByText('Nothing recorded yet.')).toBeVisible();
+  await expect(page.getByText('Nothing recorded yet')).toBeVisible();
 });
 
 // US-57 turned US-16's two numbers into the header's sentence.

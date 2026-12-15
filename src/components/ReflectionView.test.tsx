@@ -140,7 +140,7 @@ test('AC-17.4 today is not repeated in the list of past days', () => {
 test('AC-17.4 with no past days it says so rather than showing an empty list', () => {
   render(<ReflectionView today={TODAY} reflections={[]} onRecord={noop} />);
 
-  expect(screen.getByText('Nothing recorded yet.')).toBeVisible();
+  expect(screen.getByText('Nothing recorded yet')).toBeVisible();
 });
 
 test('AC-61.1 a past day reads as a date, not as its stored form', () => {

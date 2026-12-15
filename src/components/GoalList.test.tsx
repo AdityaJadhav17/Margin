@@ -189,7 +189,7 @@ test('AC-14.4 with no goals an empty state offers a way in', () => {
     />,
   );
 
-  expect(screen.getByText('No goals yet.')).toBeVisible();
+  expect(screen.getByText('No goals yet')).toBeVisible();
 });
 
 test('AC-15.1 a goal shows how many of its items are done', () => {

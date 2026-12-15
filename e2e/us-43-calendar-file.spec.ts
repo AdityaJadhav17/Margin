@@ -102,5 +102,5 @@ test('AC-43.7 a backup chosen by mistake is refused and changes nothing', async 
 
   await expect(page.getByRole('alert')).toContainText('not a calendar');
   await openHome(page);
-  await expect(page.getByText('Nothing due yet.')).toBeVisible();
+  await expect(page.getByText('Nothing due yet')).toBeVisible();
 });

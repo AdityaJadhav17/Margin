@@ -33,7 +33,7 @@ test('AC-40.4 exporting clears the backup reminder, and it stays cleared after a
   await page.getByLabel('Due', { exact: true }).fill(today());
   await page.getByRole('button', { name: 'Add', exact: true }).click();
   await openData(page);
-  await expect(page.getByText('Not backed up yet.')).toBeVisible();
+  await expect(page.getByText('Not backed up yet')).toBeVisible();
 
   await openData(page);
   await Promise.all([
@@ -41,10 +41,10 @@ test('AC-40.4 exporting clears the backup reminder, and it stays cleared after a
     page.getByRole('button', { name: 'Export', exact: true }).click(),
   ]);
   await openData(page);
-  await expect(page.getByText('Not backed up yet.')).toHaveCount(0);
+  await expect(page.getByText('Not backed up yet')).toHaveCount(0);
 
   await page.reload();
   await expect(page.getByText('Rent', { exact: true })).toBeVisible();
   await openData(page);
-  await expect(page.getByText('Not backed up yet.')).toHaveCount(0);
+  await expect(page.getByText('Not backed up yet')).toHaveCount(0);
 });

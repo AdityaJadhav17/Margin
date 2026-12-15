@@ -19,7 +19,7 @@ test.describe('light', () => {
     const background = await page
       .getByRole('navigation')
       .evaluate((el) => getComputedStyle(el.parentElement!).backgroundColor);
-    expect(background).toBe('rgb(236, 238, 242)');
+    expect(background).toBe('rgb(244, 244, 245)');
   });
 });
 
@@ -31,7 +31,7 @@ test.describe('dark', () => {
     const background = await page
       .getByRole('navigation')
       .evaluate((el) => getComputedStyle(el.parentElement!).backgroundColor);
-    expect(background).toBe('rgb(23, 32, 51)');
+    expect(background).toBe('rgb(15, 15, 16)');
   });
 });
 

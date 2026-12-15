@@ -56,7 +56,7 @@ test('AC-10.1 a real export imports back into an empty database exactly', async 
 
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await expect(page.getByText('Nothing due yet.')).toBeVisible();
+  await expect(page.getByText('Nothing due yet')).toBeVisible();
 
   await openData(page);
   await page.getByLabel('Import').setInputFiles(file!);

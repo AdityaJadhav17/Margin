@@ -5,7 +5,7 @@ test('AC-11.1 first launch shows the empty state and no group headings', async (
 }) => {
   await page.goto('/');
 
-  await expect(page.getByText('Nothing due yet.')).toBeVisible();
+  await expect(page.getByText('Nothing due yet')).toBeVisible();
   await expect(page.getByRole('heading', { level: 2 })).toHaveCount(0);
   await expect(page.getByRole('listitem')).toHaveCount(0);
 });
@@ -45,7 +45,7 @@ test('AC-11.1 the empty state is replaced once an item exists', async ({
     .fill(`${today.getFullYear()}-${month}-${day}`);
   await page.getByRole('button', { name: 'Add', exact: true }).click();
 
-  await expect(page.getByText('Nothing due yet.')).toHaveCount(0);
+  await expect(page.getByText('Nothing due yet')).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 2 })).toHaveCount(1);
 });
 
@@ -69,5 +69,5 @@ test('AC-11.2 a browser that blocks site data gets an error state', async ({
   await expect(page.getByText('Your data could not be loaded.')).toBeVisible();
   await expect(page.getByText(/site data is probably blocked/i)).toBeVisible();
   await expect(page.getByLabel('Title', { exact: true })).toHaveCount(0);
-  await expect(page.getByText('Nothing due yet.')).toHaveCount(0);
+  await expect(page.getByText('Nothing due yet')).toHaveCount(0);
 });

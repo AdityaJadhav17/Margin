@@ -58,6 +58,26 @@ function cell(day: string) {
   return screen.getByRole('cell', { name: new RegExp(day, 'i') });
 }
 
+test('AC-107.4 the week count column is headed Week', () => {
+  render(
+    <CalendarView
+      items={[]}
+      now={NOW}
+      onMove={() => {}}
+      onCopy={() => {}}
+      onAdd={() => true}
+      courses={[]}
+      goals={[]}
+      renderDay={listTitles}
+    />,
+  );
+
+  expect(screen.getByText('Week', { exact: true })).toBeInTheDocument();
+  expect(
+    screen.getByRole('columnheader', { name: 'Deadlines that week' }),
+  ).toBeInTheDocument();
+});
+
 test('AC-21.1 an item shows in the cell for the day it is due', () => {
   render(
     <CalendarView
@@ -518,7 +538,7 @@ test('AC-41.4 the date opens an empty day too, and Close shuts it', async () => 
     screen.getByRole('button', { name: 'Open September 17, 2026' }),
   );
   const day = screen.getByRole('dialog', { name: 'September 17, 2026' });
-  expect(within(day).getByText('Nothing due this day.')).toBeVisible();
+  expect(within(day).getByText('Nothing due this day')).toBeVisible();
 
   await user.click(within(day).getByRole('button', { name: 'Close' }));
   expect(
@@ -571,7 +591,7 @@ test('AC-52.7 opening its day says when it joins the list', async () => {
       'Rent repeats monthly. It joins your list when you finish the one before it.',
     ),
   ).toBeVisible();
-  expect(within(day).queryByText('Nothing due this day.')).toBeNull();
+  expect(within(day).queryByText('Nothing due this day')).toBeNull();
 });
 
 describe('US-53 adding from the calendar', () => {

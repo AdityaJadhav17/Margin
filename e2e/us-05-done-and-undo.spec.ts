@@ -29,7 +29,7 @@ test('AC-05.2 pressing u restores the item to its group', async ({ page }) => {
   await add(page, 'Rent');
 
   await page.getByRole('button', { name: 'Mark Rent done' }).click();
-  await expect(page.getByText('Nothing due yet.')).toBeVisible();
+  await expect(page.getByText('Nothing due yet')).toBeVisible();
 
   await page.keyboard.press('u');
 
@@ -98,5 +98,5 @@ test('AC-05.3 add an item and finish it without touching the mouse', async ({
   await expect(done).toBeFocused();
 
   await page.keyboard.press('Enter');
-  await expect(page.getByText('Nothing due yet.')).toBeVisible();
+  await expect(page.getByText('Nothing due yet')).toBeVisible();
 });

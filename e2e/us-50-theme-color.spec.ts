@@ -18,8 +18,8 @@ test('AC-50.1 each system scheme has a title bar colour matching the page', asyn
   await page.goto('/');
 
   expect(await themeColors(page)).toEqual([
-    '(prefers-color-scheme: light) #f7f9f9',
-    '(prefers-color-scheme: dark) #0f172a',
+    '(prefers-color-scheme: light) #fafafa',
+    '(prefers-color-scheme: dark) #141415',
   ]);
 });
 
@@ -31,7 +31,7 @@ test('AC-50.2 a chosen theme repaints the title bar, and still does after a relo
     .getByRole('button', { name: 'Switch to dark mode', exact: true })
     .click();
 
-  const dark = 'rgb(15, 23, 42)';
+  const dark = 'rgb(20, 20, 21)';
   await expect
     .poll(() => themeColors(page))
     .toEqual([

@@ -73,7 +73,7 @@ test('AC-95.1, AC-95.2 and AC-95.4 a chosen folder gets a backup that Import bri
 
   await expect.poll(() => backup(page), { timeout: 15_000 }).toContain('Rent');
   // AC-95.4. Counted as a backup, so no reminder.
-  await expect(page.getByText('Not backed up yet.')).toBeHidden();
+  await expect(page.getByText('Not backed up yet')).toBeHidden();
 
   // The restore drill: something added since, then the backup put back.
   const text = (await backup(page))!;
