@@ -100,7 +100,6 @@ test('AC-110.2 the weekday row keeps the page-title gap, Week stays in line, a m
   // where it was, on a desktop and on a phone.
   const status = page.locator('.calendar').getByRole('status');
   await expect(status).toHaveCount(1);
-  await page.setViewportSize({ width: 1280, height: 800 });
   await page.reload();
   await openCalendar(page);
   const before = (await box(page, '.calendar__grid')).y;
