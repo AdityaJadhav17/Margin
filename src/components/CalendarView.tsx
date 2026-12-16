@@ -296,7 +296,12 @@ export default function CalendarView({
                 {Number(openCell.day.slice(-2))}
               </span>
               <span className="calendar__day-words" aria-hidden="true">
-                {weekdayMonth(openCell.day)}
+                <span className="calendar__day-weekday">
+                  {weekdayMonth(openCell.day).weekday}
+                </span>
+                <span className="calendar__day-month">
+                  {weekdayMonth(openCell.day).month}
+                </span>
               </span>
             </h3>
             <button

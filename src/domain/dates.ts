@@ -238,13 +238,15 @@ export function lateBy(iso: string, now: Date): string {
   return days === 1 ? 'Yesterday' : `${days} days ago`;
 }
 
-/** AC-108.8. A local calendar day's weekday and month, "Wednesday, September". */
-export function weekdayMonth(day: string): string {
+/** AC-110.5. A local calendar day's weekday and month, apart. */
+export function weekdayMonth(day: string): { weekday: string; month: string } {
   const [year, month, date] = day.split('-').map(Number);
   const at = new Date(year!, month! - 1, date!);
   // One call would order them "September Wednesday".
-  const weekday = at.toLocaleString('en-US', { weekday: 'long' });
-  return `${weekday}, ${at.toLocaleString('en-US', { month: 'long' })}`;
+  return {
+    weekday: at.toLocaleString('en-US', { weekday: 'long' }),
+    month: at.toLocaleString('en-US', { month: 'long' }),
+  };
 }
 
 /** A local calendar day named in full, "September 16, 2026". */
