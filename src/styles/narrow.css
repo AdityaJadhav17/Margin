@@ -110,8 +110,8 @@
     height: var(--dock);
     border: 0;
     border-radius: 50%;
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--primary);
+    color: var(--on-primary);
     box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
     transition: scale var(--speed) var(--ease-out);
   }

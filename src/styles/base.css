@@ -21,6 +21,9 @@
   --border: light-dark(#e6e5e1, #2c2b28);
   --accent: light-dark(#0f766e, #2dd4bf);
   --on-accent: light-dark(#ffffff, #151513);
+  /* AC-110.6. The filled button: the accent in light, ramp off-white in dark. */
+  --primary: light-dark(#0f766e, #edece8);
+  --on-primary: light-dark(#ffffff, #151513);
   --accent-soft: light-dark(#e6f4f2, #163a37);
   --danger: light-dark(#b91c1c, #f87171);
   --danger-soft: light-dark(#fef2f2, #3a1c1c);
