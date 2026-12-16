@@ -77,7 +77,7 @@ const PAIRS: [fg: string, bg: string, where: string][] = [
   ['accent', 'accent-soft', 'the Soon marker'],
   ['on-accent', 'accent', 'the Add button label'],
   ['on-primary', 'primary', 'the filled primary button label'],
-  ['on-accent', 'danger', 'the Yes, delete button label (AC-64.4)'],
+  ['on-primary', 'danger', 'the Yes, delete button label (AC-64.4)'],
   ['bg', 'text', 'the undo toast, page colours swapped (AC-64.1)'],
   ['danger', 'bg', 'the Overdue heading'],
   ['danger', 'surface', 'form errors on a card'],
