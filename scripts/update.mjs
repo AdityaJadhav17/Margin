@@ -17,7 +17,7 @@ import {
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const REPO = 'AdityaJadhav17/Personal-Tracker';
+const REPO = 'AdityaJadhav17/Margin';
 
 // AC-56.3. CI takes about three minutes. Past twenty something is stuck, and
 // the next run five minutes later picks it up again.
