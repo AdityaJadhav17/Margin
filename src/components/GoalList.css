@@ -41,6 +41,12 @@
   color: var(--text-muted);
 }
 
+/* AC-110.4. With no items there is no bar, so the button keeps the gap the
+   bar would have left: 4px below the count plus 8px here. */
+.goal__count + .data__button {
+  margin-top: var(--space-2);
+}
+
 /*
  * A native progress element: the browser gives the role, the value and the
  * announcement for free. Only the skin is ours.

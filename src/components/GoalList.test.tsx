@@ -217,8 +217,9 @@ test('AC-15.1 a goal shows how many of its items are done', () => {
   expect(bar).toHaveAttribute('max', '4');
 });
 
-test('AC-15.2 a goal with no items reads zero of zero, not an error', () => {
-  render(
+// AC-110.4 supersedes AC-15.2's "0 of 0 done" and its empty bar.
+test('AC-110.4 a goal with no items says so and shows no progress bar', () => {
+  const { rerender } = render(
     <GoalList
       now={NOW}
       goals={[aGoal()]}
@@ -229,7 +230,21 @@ test('AC-15.2 a goal with no items reads zero of zero, not an error', () => {
     />,
   );
 
-  expect(screen.getByText('0 of 0 done')).toBeVisible();
+  expect(screen.getByText('No items yet')).toBeVisible();
+  expect(screen.queryByRole('progressbar')).toBeNull();
+
+  rerender(
+    <GoalList
+      now={NOW}
+      goals={[aGoal()]}
+      items={[anItem('a', 'g1')]}
+      onAdd={noop}
+      onDelete={noop}
+      onAchieve={noop}
+    />,
+  );
+
+  expect(screen.getByText('0 of 1 done')).toBeVisible();
   expect(
     screen.getByRole('progressbar', {
       name: 'Finish the quarter clean progress',

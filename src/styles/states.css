@@ -68,9 +68,9 @@
 
 .empty__action,
 .prompt__button {
-  color: var(--on-accent);
-  background: var(--accent);
-  border: 1px solid var(--accent);
+  color: var(--on-primary);
+  background: var(--primary);
+  border: 1px solid var(--primary);
   border-radius: var(--radius);
   font-weight: 500;
   transition:

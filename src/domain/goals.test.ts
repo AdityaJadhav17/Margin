@@ -79,7 +79,7 @@ describe('progressOf', () => {
 
   test('AC-15.2 a goal with no items reports no fraction to divide by', () => {
     const { done, total } = progressOf([], 'g1');
-    // The caller renders 0% from this without dividing by zero.
+    // The caller says "No items yet" from this, with no division (AC-110.4).
     expect(total).toBe(0);
     expect(done).toBe(0);
   });

@@ -422,3 +422,4 @@ passed 1,300 lines.
 - [US-107, quieter type, copy and palette](stories/US-107.md)
 - [US-108, the date in the margin](stories/US-108.md)
 - [US-109, the updater follows the repository's new name](stories/US-109.md)
+- [US-110, one accent per screen](stories/US-110.md)

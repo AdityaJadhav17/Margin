@@ -900,5 +900,22 @@ test('AC-108.8 the open day is headed by its date in the margin', async () => {
   const day = screen.getByRole('dialog', { name: 'September 16, 2026' });
 
   expect(within(day).getByText('16', { exact: true })).toBeInTheDocument();
-  expect(within(day).getByText('Wednesday, September')).toBeInTheDocument();
+});
+
+test('AC-110.5 the open day shows its date, weekday and month apart', async () => {
+  const user = userEvent.setup();
+  renderWith([dueOn('2026-09-17', 'Quiz')]);
+
+  await user.click(
+    within(cell('September 17,')).getByRole('button', { name: 'Quiz' }),
+  );
+  const day = screen.getByRole('dialog', { name: 'September 17, 2026' });
+
+  expect(within(day).getByText('17', { exact: true })).toBeInTheDocument();
+  expect(
+    within(day).getByText('Thursday', { exact: true }),
+  ).toBeInTheDocument();
+  expect(
+    within(day).getByText('September', { exact: true }),
+  ).toBeInTheDocument();
 });

@@ -167,6 +167,16 @@ export default function CalendarView({
       <div className="calendar__bar">
         <h1 className="page-title">{monthLabel(month)}</h1>
 
+        {/* The region stays put so it is announced; the message inside is
+            re-inserted per move so it enters (AC-48.2). */}
+        <p className="calendar__moved" role="status">
+          {moved && (
+            <span className="status__message" key={moved}>
+              {moved}
+            </span>
+          )}
+        </p>
+
         <div className="calendar__moves">
           {/* AC-63.1. Chevrons either side of Today, the way back from
               anywhere. The chevrons keep their names for a screen reader. */}
@@ -202,16 +212,6 @@ export default function CalendarView({
           </button>
         </div>
       </div>
-
-      {/* The region stays put so it is announced; the message inside is
-          re-inserted per move so it enters (AC-48.2). */}
-      <p className="calendar__moved" role="status">
-        {moved && (
-          <span className="status__message" key={moved}>
-            {moved}
-          </span>
-        )}
-      </p>
 
       <table
         className="calendar__grid"
@@ -296,7 +296,12 @@ export default function CalendarView({
                 {Number(openCell.day.slice(-2))}
               </span>
               <span className="calendar__day-words" aria-hidden="true">
-                {weekdayMonth(openCell.day)}
+                <span className="calendar__day-weekday">
+                  {weekdayMonth(openCell.day).weekday}
+                </span>
+                <span className="calendar__day-month">
+                  {weekdayMonth(openCell.day).month}
+                </span>
               </span>
             </h3>
             <button

@@ -98,15 +98,17 @@ export default function GoalList({
           )}
         </p>
 
-        <p className="goal__count">{`${done} of ${total} done`}</p>
-        <progress
-          className="goal__bar"
-          aria-label={`${goal.name} progress`}
-          value={done}
-          /* A goal with no items still needs a bar to render, and max
-             cannot be zero, so it shows empty rather than busy. */
-          max={total || 1}
-        />
+        <p className="goal__count">
+          {total === 0 ? 'No items yet' : `${done} of ${total} done`}
+        </p>
+        {total > 0 && (
+          <progress
+            className="goal__bar"
+            aria-label={`${goal.name} progress`}
+            value={done}
+            max={total}
+          />
+        )}
 
         <button
           className="data__button"

@@ -76,7 +76,8 @@ const PAIRS: [fg: string, bg: string, where: string][] = [
   ['accent', 'surface', 'accents on a card'],
   ['accent', 'accent-soft', 'the Soon marker'],
   ['on-accent', 'accent', 'the Add button label'],
-  ['on-accent', 'danger', 'the Yes, delete button label (AC-64.4)'],
+  ['on-primary', 'primary', 'the filled primary button label'],
+  ['on-primary', 'danger', 'the Yes, delete button label (AC-64.4)'],
   ['bg', 'text', 'the undo toast, page colours swapped (AC-64.1)'],
   ['danger', 'bg', 'the Overdue heading'],
   ['danger', 'surface', 'form errors on a card'],
@@ -163,6 +164,18 @@ describe('the two palettes', () => {
     // Black on white is the textbook 21:1, and a colour against itself is 1:1.
     expect(Number(contrast('#000000', '#ffffff').toFixed(0))).toBe(21);
     expect(contrast('#123456', '#123456')).toBe(1);
+  });
+});
+
+describe('US-110 one accent per screen', () => {
+  test('AC-110.6 the filled primary is the accent in light and the ramp text in dark, its label 4.5:1 in all four modes', () => {
+    expect(light.primary).toBe(light.accent);
+    expect(dark.primary).toBe(dark.text);
+    for (const tokens of [light, dark, lightMore, darkMore]) {
+      expect(
+        contrast(tokens['on-primary']!, tokens.primary!),
+      ).toBeGreaterThanOrEqual(AA);
+    }
   });
 });
 

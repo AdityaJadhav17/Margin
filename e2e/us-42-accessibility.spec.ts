@@ -152,6 +152,14 @@ for (const [scheme, contrast] of [
         if (view === 'Calendar') {
           // The open day is part of the view, so it is scanned too.
           await page.getByRole('button', { name: 'CSE 123 HW 1' }).click();
+          // Scan once its fade-in ends, or axe reads its colours half faded.
+          await page
+            .getByRole('dialog')
+            .evaluate((day) =>
+              Promise.all(
+                day.getAnimations({ subtree: true }).map((a) => a.finished),
+              ),
+            );
         }
 
         const results = await new AxeBuilder({ page })
