@@ -81,12 +81,16 @@ test('AC-15.1 and AC-15.3 progress moves as items are finished', async ({
   ).toHaveAttribute('value', '1');
 });
 
-test('AC-15.2 a goal with no items reads zero of zero', async ({ page }) => {
+// AC-110.4 supersedes AC-15.2's "0 of 0 done".
+test('AC-110.4 a goal with no items says so and has no bar', async ({
+  page,
+}) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Goals' }).click();
   await addGoal(page, 'Finish the quarter');
 
-  await expect(page.getByText('0 of 0 done')).toBeVisible();
+  await expect(page.getByText('No items yet')).toBeVisible();
+  await expect(page.getByRole('progressbar')).toHaveCount(0);
 });
 
 test('AC-20.1 and AC-20.3 deleting a goal asks, then keeps the items', async ({

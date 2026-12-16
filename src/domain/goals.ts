@@ -6,8 +6,8 @@ import type { Database, Goal, Item } from './types';
  *
  * Derived every render rather than stored, so it cannot drift from the items
  * it describes. Returns the two numbers rather than a percentage, because a
- * goal with no items has no percentage and the caller needs to say "0 of 0"
- * instead of dividing by zero. AC-15.1 and AC-15.2.
+ * goal with no items has no percentage; the caller says "No items yet" and
+ * draws no bar instead of dividing by zero. AC-15.1 and AC-110.4.
  */
 export function progressOf(
   items: Item[],

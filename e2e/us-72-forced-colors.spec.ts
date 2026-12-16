@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './clock';
-import { add, isoDate } from './helpers';
+import { add, isoDate, open } from './helpers';
 
 // Chromium repaints the page in the system's colours, as Windows does.
 test.use({ forcedColors: 'active', colorScheme: 'dark' });
@@ -75,6 +75,13 @@ test('AC-72.2 course dots, the backup dot and goal progress stay visible', async
   await page.getByLabel('Goal name', { exact: true }).fill('AWS cert');
   await page.getByLabel('Target date', { exact: true }).fill(isoDate(20));
   await page.getByRole('button', { name: 'Add goal', exact: true }).click();
+  // AC-110.4: a goal with no items has no bar, so give it one.
+  await nav(page, 'Home').click();
+  await open(page, 'Rent');
+  await page
+    .getByLabel('Goal for Rent', { exact: true })
+    .selectOption({ label: 'AWS cert' });
+  await nav(page, 'Goals').click();
   const bar = page.getByRole('progressbar', { name: 'AWS cert progress' });
   expect(await style(bar, 'border-top-style')).toBe('solid');
 });
