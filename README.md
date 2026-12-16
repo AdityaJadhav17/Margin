@@ -2,7 +2,7 @@
 
 <img src="public/icons/icon-192.png" alt="" width="96" align="right" />
 
-[![CI](https://github.com/AdityaJadhav17/Personal-Tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/AdityaJadhav17/Personal-Tracker/actions/workflows/ci.yml)
+[![CI](https://github.com/AdityaJadhav17/Margin/actions/workflows/ci.yml/badge.svg)](https://github.com/AdityaJadhav17/Margin/actions/workflows/ci.yml)
 
 A personal dashboard for deadlines, notes, a daily routine, goals and courses.
 It runs in your browser on your own laptop, and on your iPhone over your own
@@ -174,8 +174,8 @@ rather than duplicating them.
 You need [Node](https://nodejs.org) 20 or newer.
 
 ```bash
-git clone https://github.com/AdityaJadhav17/Personal-Tracker.git
-cd Personal-Tracker
+git clone https://github.com/AdityaJadhav17/Margin.git
+cd Margin
 npm install
 npm run dev
 ```
