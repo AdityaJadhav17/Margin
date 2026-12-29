@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { test, expect, TODAY } from './clock';
 
 test.use({ colorScheme: 'light', viewport: { width: 1280, height: 800 } });
@@ -206,4 +207,129 @@ test("AC-112.2 a day's only title wraps to two lines, and a six-week month still
   expect(await lines(loneTitle)).toBe(1);
   await page.setViewportSize({ width: 901, height: 800 });
   expect(await lines(loneTitle)).toBe(2);
+});
+
+async function openCalendar(page: Page, items: ReturnType<typeof row>[]) {
+  await page.goto('/');
+  await page.evaluate((items) => {
+    localStorage.setItem(
+      'personal-tracker/v1',
+      JSON.stringify({
+        version: 11,
+        items,
+        goals: [],
+        courses: [],
+        reflections: [],
+        notes: [],
+        lastBackupAt: null,
+        lock: null,
+        tasks: [],
+        deleted: [],
+      }),
+    );
+  }, items);
+  await page.reload();
+  await page.getByRole('button', { name: 'Calendar', exact: true }).click();
+}
+
+test("AC-112.6 the open day's date has a hairline beside it, light and dark", async ({
+  page,
+}) => {
+  await openCalendar(page, [row('a', 'Pay rent', at(0, 17, 0), null)]);
+  await page.locator('.calendar__cell--today').click();
+  const day = page.getByRole('dialog');
+  await expect(day).toBeVisible();
+
+  const colours: string[] = [];
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    const found = await day.evaluate((root) => {
+      const words = root.querySelector('.calendar__day-words')!;
+      const number = root.querySelector('.calendar__day-number')!;
+      const style = getComputedStyle(words);
+      return {
+        width: style.borderLeftWidth,
+        line: style.borderLeftColor,
+        // The popover's own edge is drawn in --border.
+        border: getComputedStyle(root).borderTopColor,
+        gap:
+          words.getBoundingClientRect().left -
+          number.getBoundingClientRect().right,
+      };
+    });
+    expect(found.width, colorScheme).toBe('1px');
+    expect(found.line, colorScheme).toBe(found.border);
+    expect(found.gap, colorScheme).toBeGreaterThan(0);
+    colours.push(found.line);
+  }
+  expect(colours[0]).not.toBe(colours[1]);
+});
+
+test('AC-112.7 on a phone the Week column is narrow and still says how many are due, heavy weeks marked', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  // 7 due in the week of 13 September, 12 in the week of 20 September.
+  await openCalendar(
+    page,
+    [...Array(19).keys()].map((n) =>
+      row(`i${n}`, `Task ${n}`, at(n < 7 ? 0 : 7, 12, n), null),
+    ),
+  );
+  const heading = page.getByRole('columnheader', {
+    name: 'Deadlines that week',
+    exact: true,
+  });
+  const width = async (name: string) =>
+    (await page.getByRole('columnheader', { name, exact: true }).boundingBox())!
+      .width;
+  const week = (await heading.boundingBox())!.width;
+  expect(week, 'Week column').toBeLessThanOrEqual(40);
+
+  // With a 56px Week column each day had a seventh of what was left.
+  const grid = (await page.locator('.calendar__grid').boundingBox())!.width;
+  for (const name of [
+    'Sunday',
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+  ]) {
+    expect(await width(name), name).toBeGreaterThan((grid - 56) / 7 + 1);
+  }
+
+  /** The drawn text stays inside its cell; scrollWidth alone misses padding. */
+  const spill = (el: Element) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const text = range.getBoundingClientRect();
+    const cell = el.closest('th, td')!.getBoundingClientRect();
+    return Math.max(cell.left - text.left, text.right - cell.right);
+  };
+  for (const count of ['7 due, heavy', '12 due, heavy']) {
+    const load = page.getByRole('cell', { name: count, exact: true });
+    await expect(load).toBeVisible();
+    expect(
+      await load.evaluate((el) => el.scrollWidth - el.clientWidth),
+      count,
+    ).toBeLessThanOrEqual(0);
+    expect(await load.evaluate(spill), count).toBeLessThanOrEqual(0);
+  }
+  expect(
+    await heading.getByText('Week', { exact: true }).evaluate(spill),
+    'Week heading',
+  ).toBeLessThanOrEqual(0);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+    'page width',
+  ).toBeLessThanOrEqual(375);
+
+  // The column grows with a larger text size, so the words still fit it.
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '24px';
+  });
+  const heavy = page.getByRole('cell', { name: '12 due, heavy', exact: true });
+  expect(await heavy.evaluate(spill), 'at 150% text').toBeLessThanOrEqual(0);
 });

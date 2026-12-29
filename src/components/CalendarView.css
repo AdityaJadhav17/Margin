@@ -315,6 +315,9 @@
   font-size: 0.8125rem;
   font-weight: 400;
   line-height: 1.25;
+  /* AC-112.6. The ruled margin beside the open day's date, as on Home. */
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--border);
 }
 
 .calendar__day-weekday {
@@ -449,6 +452,12 @@
 
   .calendar__item {
     font-size: 0.6875rem;
+  }
+
+  /* AC-112.7. The days get the width: 40px still holds "heavy" whole, and a
+     longer count wraps. In rem, so it grows with the text. */
+  .calendar__weekday:last-child {
+    width: 2.5rem;
   }
 }
 
