@@ -23,10 +23,10 @@ How it fits together, drawn from the code itself:
 
 ## What it does
 
-Nine views, in a sidebar that groups them by what they are for, and a button at
-its foot that switches between light and dark. With no choice made, the app follows your system. On a phone-sized
-window the sidebar becomes a floating tab bar, with the rarer views under More
-and a + for adding from anywhere.
+Nine views, in a sidebar that groups them by what they are for, with Settings at
+its foot. With no choice made there, light and dark follow your system. On a
+phone-sized window the sidebar becomes a floating tab bar, with the rarer views
+under More and a + for adding from anywhere.
 
 **Home** holds anything with a date and a consequence: a midterm, rent, a
 dentist appointment, a friend's birthday. It opens on today's date and one line
@@ -136,9 +136,9 @@ missed day leaves nothing overdue behind.
 day, each chart with its scale and dates; hover to read a day. The exact numbers
 are a click away under **Show the numbers**.
 
-**Data** holds everything that moves data in or out, each with a line saying
-what it is for. When a backup is due, a dot on Data in the sidebar says so
-from any view.
+**Settings** holds the choice of system, light or dark, and everything that
+moves data in or out, each with a line saying what it is for. When a backup is
+due, a dot on Settings in the sidebar says so from any view.
 
 Paste a list fills a whole term at once: one line each, a date, an optional
 time, then the title. It shows you what every line was understood as, and lists
@@ -153,16 +153,16 @@ makes no network request.
 
 Export everything to a JSON file you keep, and import it back on another
 machine. Files written by every earlier version still import. Once a week has
-passed since the last export, a line by the Export button says so, and Data
-gets its dot.
+passed since the last export, a line by the Export button says so, and
+Settings gets its dot.
 
-Or let it back up by itself: **Choose backup folder** in Data, once. The app
+Or let it back up by itself: **Choose backup folder** in Settings, once. The app
 then writes `personal-tracker-backup-YYYY-MM-DD.json` there when it opens and a
 few seconds after each change, keeps the newest 30 days, and deletes nothing
 else in the folder. Import restores any of them. Pick a folder outside
 OneDrive if the copies should stay off the internet, and copy the folder to a
 flash drive now and then. Edge and Chrome only; if the browser wants
-permission again, Data says backups are paused and offers one button.
+permission again, Settings says backups are paused and offers one button.
 
 Export calendar writes an `.ics` file of every open deadline, with reminders
 set by priority: a high priority item warns a day before and an hour before, a
@@ -290,7 +290,7 @@ does not let a page write to, so the phone has Export.
 With the laptop's address open on both the laptop and the phone, changes on
 one reach the other by themselves: a few seconds after you edit, once a
 minute, when the connection returns, when the app comes back into view, and
-when you press **Sync now** in Data. It merges the two copies
+when you press **Sync now** in Settings. It merges the two copies
 record by record and the newest change wins; a deletion on one device removes
 the item on the other. Sync talks only to the laptop, nowhere else.
 

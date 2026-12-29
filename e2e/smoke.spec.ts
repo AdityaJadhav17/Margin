@@ -44,7 +44,7 @@ test('AC-83.1 the app makes no third-party requests, through its busiest flows',
   await page.getByRole('button', { name: 'New note', exact: true }).click();
   await page.keyboard.type('Groceries');
 
-  await nav.getByRole('button', { name: 'Data', exact: true }).click();
+  await nav.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByLabel('Import').evaluate((node) => {
     const input = node as HTMLInputElement;
     const transfer = new DataTransfer();

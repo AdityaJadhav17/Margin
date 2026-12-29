@@ -162,7 +162,7 @@ describe('US-66 the phone tab bar', () => {
 
     await user.click(screen.getByRole('button', { name: 'More' }));
     const sheet = screen.getByRole('dialog', { name: 'More views' });
-    for (const name of ['Courses', 'Reflections', 'Trends', 'Data']) {
+    for (const name of ['Courses', 'Reflections', 'Trends', 'Settings']) {
       expect(within(sheet).getByRole('button', { name })).toBeVisible();
     }
 
@@ -274,7 +274,7 @@ test('AC-114.1 and AC-114.3 the views, and the More sheet, are in order of what 
     'Notes',
     'Reflections',
     'Trends',
-    'Data',
+    'Settings',
     'More',
   ]);
 
@@ -285,7 +285,6 @@ test('AC-114.1 and AC-114.3 the views, and the More sheet, are in order of what 
     'Notes',
     'Reflections',
     'Trends',
-    'Data',
-    'Dark mode',
+    'Settings',
   ]);
 });

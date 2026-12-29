@@ -19,7 +19,7 @@ const VIEWS = [
   'Notes',
   'Routine',
   'Trends',
-  'Data',
+  'Settings',
 ];
 
 /** Something in every group and every collection, so each view has content. */

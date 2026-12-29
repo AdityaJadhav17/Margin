@@ -61,7 +61,7 @@ test('AC-62.3 buttons in the page share one height, and a row keeps the small on
 
 test('AC-62.4 no section heading is set in capitals', async ({ page }) => {
   await page.goto('/');
-  for (const view of ['Reflections', 'Trends', 'Data', 'Courses']) {
+  for (const view of ['Reflections', 'Trends', 'Settings', 'Courses']) {
     await nav(page, view).click();
     const shouting = await page
       .getByRole('main')

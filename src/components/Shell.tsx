@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import { now, toDateValue } from '../domain/dates';
 import type { Course, ItemDraft } from '../domain/types';
 import AddItemForm from './AddItemForm';
-import ThemeToggle from './ThemeToggle';
 
 export type View =
   | 'home'
@@ -14,7 +13,7 @@ export type View =
   | 'notes'
   | 'routine'
   | 'trends'
-  | 'data';
+  | 'settings';
 
 /**
  * Every destination the sidebar offers.
@@ -68,11 +67,12 @@ export const VIEWS: { id: View; label: string; icon: string }[] = [
     label: 'Trends',
     icon: 'M3 17l5-6 4 3 5-7M21 7h-4M21 7v4',
   },
-  // US-58. Export, import and the calendar tools, which belong to no one view.
+  // US-58 and US-116. Light and dark, export, import and the calendar tools,
+  // which belong to no one view.
   {
-    id: 'data',
-    label: 'Data',
-    icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+    id: 'settings',
+    label: 'Settings',
+    icon: 'M10.3 3h3.4l.5 2.6 1.6.9 2.5-.9 1.7 3-2 1.7v1.8l2 1.7-1.7 3-2.5-.9-1.6.9-.5 2.6h-3.4l-.5-2.6-1.6-.9-2.5.9-1.7-3 2-1.7v-1.8l-2-1.7 1.7-3 2.5.9 1.6-.9zM12 8.4a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z',
   },
 ];
 
@@ -86,7 +86,7 @@ const TUCKED: View[] = [
   'notes',
   'routine',
   'trends',
-  'data',
+  'settings',
 ];
 
 /**
@@ -103,8 +103,8 @@ interface ShellProps {
   onNavigate: (view: View) => void;
   children: ReactNode;
   /**
-   * AC-58.2. A backup is due. The reminder lives on the Data view, so the
-   * sidebar marks Data wherever you are.
+   * AC-58.2. A backup is due. The reminder lives in Settings, so the
+   * sidebar marks it wherever you are.
    */
   backupDue?: boolean;
   /** AC-66.3. Adds from the phone's + button. Without it there is no +. */
@@ -145,13 +145,13 @@ export default function Shell({
                 view === id ? 'sidebar__item--current' : ''
               } ${TUCKED.includes(id) ? 'sidebar__item--tucked' : ''} ${
                 GROUP_ENDS.includes(id) ? 'sidebar__item--group-end' : ''
-              } ${id === 'data' ? 'sidebar__item--foot' : ''}`}
+              } ${id === 'settings' ? 'sidebar__item--foot' : ''}`}
               key={id}
               type="button"
               aria-current={view === id ? 'page' : undefined}
-              // The name stays "Data"; the reminder is its description.
+              // The name stays "Settings"; the reminder is its description.
               aria-description={
-                id === 'data' && backupDue ? 'Backup due' : undefined
+                id === 'settings' && backupDue ? 'Backup due' : undefined
               }
               onClick={() => onNavigate(id)}
             >
@@ -161,13 +161,14 @@ export default function Shell({
                 icon. A bare text node cannot be targeted by CSS.
               */}
               <span className="sidebar__label">{label}</span>
-              {id === 'data' && backupDue && (
+              {id === 'settings' && backupDue && (
                 <span className="sidebar__dot" aria-hidden="true" />
               )}
             </button>
           ))}
           {/* AC-66.2. A phone's fourth tab; a wide screen hides it. Current
-              while you are on any view it holds, and it carries Data's dot. */}
+              while you are on any view it holds, and it carries the dot of
+              Settings. */}
           <button
             className={`sidebar__item sidebar__more ${
               tucked ? 'sidebar__item--current' : ''
@@ -182,9 +183,6 @@ export default function Shell({
             {backupDue && <span className="sidebar__dot" aria-hidden="true" />}
           </button>
         </nav>
-
-        {/* US-51. Outside the nav: it changes how things look, not where you are. */}
-        <ThemeToggle />
 
         {/* AC-66.3. Adding, one tap from any view on a phone. */}
         {onAdd && (
@@ -217,7 +215,9 @@ export default function Shell({
                         type="button"
                         aria-current={view === id ? 'page' : undefined}
                         aria-description={
-                          id === 'data' && backupDue ? 'Backup due' : undefined
+                          id === 'settings' && backupDue
+                            ? 'Backup due'
+                            : undefined
                         }
                         onClick={() => {
                           onNavigate(id);
@@ -226,7 +226,7 @@ export default function Shell({
                       >
                         <Icon path={icon} size={22} />
                         {label}
-                        {id === 'data' && backupDue && (
+                        {id === 'settings' && backupDue && (
                           <span className="sidebar__dot" aria-hidden="true" />
                         )}
                       </button>
@@ -234,8 +234,6 @@ export default function Shell({
                   ),
                 )}
               </ul>
-              {/* A phone has no sidebar corner for it, so it lives here. */}
-              <ThemeToggle />
             </>
           )}
         </Sheet>

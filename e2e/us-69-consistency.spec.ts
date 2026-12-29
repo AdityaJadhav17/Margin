@@ -53,7 +53,7 @@ test('AC-108.7 controls take the small corner and containers the large one', asy
   await add(page, 'Rent', 1);
 
   expect(await radius(page, 'form')).toBe('12px');
-  await nav(page, 'Data').click();
+  await nav(page, 'Settings').click();
   expect(
     await page
       .getByRole('button', { name: 'Export calendar', exact: true })

@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
+import { matchTitleBar } from './components/ThemePicker.tsx';
 import './index.css';
 
 // AC-40.1. Everything lives in this origin's storage and nowhere else, so ask
@@ -14,6 +15,10 @@ void navigator.storage.persist();
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   void navigator.serviceWorker.register('/sw.js');
 }
+
+// AC-50.2. A saved choice was applied before paint by theme.js; the title bar
+// has to catch up with it.
+matchTitleBar();
 
 const root = document.getElementById('root');
 if (!root) throw new Error('No #root element in index.html');

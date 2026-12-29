@@ -9,7 +9,7 @@ interface SyncStatusProps {
   now: Date;
 }
 
-/** US-101 (AC-101.5). The Sync line in Data: how the last round with the laptop went. */
+/** US-101 (AC-101.5). The Sync line in Settings: how the last round with the laptop went. */
 export default function SyncStatus({
   state,
   at,

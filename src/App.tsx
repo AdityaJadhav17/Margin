@@ -21,6 +21,7 @@ import Shell from './components/Shell';
 import SyncStatus from './components/SyncStatus';
 import type { View } from './components/Shell';
 import StatRow from './components/StatRow';
+import ThemePicker from './components/ThemePicker';
 import TrendsView from './components/TrendsView';
 import { backupNotice } from './domain/backup';
 import { now, toDateValue } from './domain/dates';
@@ -278,12 +279,14 @@ export default function App() {
           onEdit={actions.editCourse}
           onDelete={actions.removeCourse}
         />
-      ) : view === 'data' ? (
+      ) : view === 'settings' ? (
         // US-58. Every tool that moves data in or out, in one place instead
         // of at the foot of every view. Each says what it is for, because
         // they are used a few times a term and not remembered in between.
         <>
-          <h1 className="page-title">Data</h1>
+          <h1 className="page-title">Settings</h1>
+
+          <ThemePicker />
 
           <section className="data" aria-labelledby="data-out">
             <h2 className="data__heading" id="data-out">

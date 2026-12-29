@@ -55,12 +55,10 @@ test('AC-65.2 the numbers wait behind Show the numbers', async ({ page }) => {
   await expect(page.getByRole('table')).toBeVisible();
 });
 
-test('AC-65.3 the theme button sits at the foot of the sidebar', async ({
-  page,
-}) => {
+test('AC-65.3 Settings sits at the foot of the sidebar', async ({ page }) => {
   await page.goto('/');
-  const theme = (await page
-    .getByRole('button', { name: /mode$/ })
+  const settings = (await page
+    .getByRole('button', { name: 'Settings', exact: true })
     .boundingBox())!;
-  expect(theme.y + theme.height).toBeGreaterThan(900 - 80);
+  expect(settings.y + settings.height).toBeGreaterThan(900 - 80);
 });

@@ -68,7 +68,7 @@ test('AC-72.2 course dots, the backup dot and goal progress stay visible', async
 
   await nav(page, 'Home').click();
   await add(page, 'Rent', 1);
-  const backup = nav(page, 'Data').locator('span[aria-hidden="true"]');
+  const backup = nav(page, 'Settings').locator('span[aria-hidden="true"]');
   expect(await style(backup, 'background-color')).not.toBe(plain);
 
   await nav(page, 'Goals').click();

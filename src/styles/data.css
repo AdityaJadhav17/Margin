@@ -1,6 +1,6 @@
-/* ---------- The Data view (US-58) ---------- */
+/* ---------- Settings (US-58, US-116) ---------- */
 
-/* Two groups, out and in, each a short list of tools with what they are for. */
+/* Groups, each a short list of tools with what they are for. */
 .data {
   margin-bottom: var(--space-5);
 }

@@ -166,11 +166,11 @@ function onlyRow() {
   return done!.closest('li')!;
 }
 
-/** US-58. Export, import and the calendar tools live in the Data view. */
+/** US-58. Export, import and the calendar tools live in Settings. */
 async function openData() {
   await userEvent.setup().click(
     within(screen.getByRole('navigation')).getByRole('button', {
-      name: 'Data',
+      name: 'Settings',
     }),
   );
 }
@@ -1878,11 +1878,11 @@ describe('US-58 one place for data, and a title on every view', () => {
       );
   }
 
-  test('AC-58.1 the data tools live in the Data view, not at the foot of Home', async () => {
+  test('AC-58.1 the data tools live in Settings, not at the foot of Home', async () => {
     render(<App />);
 
     expect(screen.queryByRole('button', { name: 'Export' })).toBeNull();
-    await goTo('Data');
+    await goTo('Settings');
 
     for (const name of ['Export', 'Export calendar', 'Paste a list']) {
       expect(screen.getByRole('button', { name })).toBeVisible();
@@ -1894,18 +1894,18 @@ describe('US-58 one place for data, and a title on every view', () => {
     );
   });
 
-  test('AC-58.2 a backup that is due shows on Data in the sidebar, and on the view', async () => {
+  test('AC-58.2 a backup that is due shows on Settings in the sidebar, and on the view', async () => {
     render(<App />);
     const data = () =>
       within(screen.getByRole('navigation')).getByRole('button', {
-        name: 'Data',
+        name: 'Settings',
       });
     expect(data()).not.toHaveAccessibleDescription();
 
     await addItem('Rent', todayIso());
 
     expect(data()).toHaveAccessibleDescription('Backup due');
-    await goTo('Data');
+    await goTo('Settings');
     expect(screen.getByText('Not backed up yet')).toBeVisible();
   });
 
@@ -1918,7 +1918,7 @@ describe('US-58 one place for data, and a title on every view', () => {
       ['Courses', /^Courses$/],
       ['Reflections', /^Reflections$/],
       ['Trends', /^Trends$/],
-      ['Data', /^Data$/],
+      ['Settings', /^Settings$/],
     ];
 
     for (const [view, title] of titles) {
