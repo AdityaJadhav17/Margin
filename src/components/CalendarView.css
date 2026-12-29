@@ -414,6 +414,22 @@
   color: var(--text-muted);
 }
 
+/* AC-112.2. A day's only title may take two lines before it is cut. With a
+   second title, or two holidays or goals above it, it keeps one, or its week
+   would grow and a six-week month would no longer fit the window. Narrower
+   cells split words, so they keep one line too. */
+@media (min-width: 901px) {
+  .calendar__item:not(.calendar__item ~ *, span ~ span ~ *):not(
+      :has(~ .calendar__item)
+    ) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (max-width: 700px) {
   /* AC-110.2. On a phone a message has no room beside the title, so it
      takes its own row and wraps in full; empty, it stays out of the flow. */
