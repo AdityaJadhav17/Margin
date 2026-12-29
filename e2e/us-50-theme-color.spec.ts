@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from './clock';
+import { chooseTheme } from './helpers';
 
 /** What the title bar would be painted, for each system scheme. */
 function themeColors(page: Page) {
@@ -27,9 +28,7 @@ test('AC-50.2 a chosen theme repaints the title bar, and still does after a relo
   page,
 }) => {
   await page.goto('/');
-  await page
-    .getByRole('button', { name: 'Switch to dark mode', exact: true })
-    .click();
+  await chooseTheme(page, 'Dark');
 
   const dark = 'rgb(21, 21, 19)';
   await expect
@@ -45,5 +44,21 @@ test('AC-50.2 a chosen theme repaints the title bar, and still does after a relo
     .toEqual([
       `(prefers-color-scheme: light) ${dark}`,
       `(prefers-color-scheme: dark) ${dark}`,
+    ]);
+});
+
+test('AC-116.4 System gives the title bar back to the device', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await chooseTheme(page, 'Dark');
+  await page.reload();
+  await chooseTheme(page, 'System');
+
+  await expect
+    .poll(() => themeColors(page))
+    .toEqual([
+      '(prefers-color-scheme: light) #fafaf7',
+      '(prefers-color-scheme: dark) #151513',
     ]);
 });

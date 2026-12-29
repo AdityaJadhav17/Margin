@@ -11,7 +11,7 @@ const VIEWS = [
   'Notes',
   'Routine',
   'Trends',
-  'Data',
+  'Settings',
 ];
 
 /** How much wider than the screen the document is. Zero is the whole point. */

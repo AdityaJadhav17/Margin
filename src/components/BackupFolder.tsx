@@ -13,7 +13,7 @@ interface BackupFolderProps {
 }
 
 /**
- * US-95. The automatic backup, in Data beside Export: which folder, when it
+ * US-95. The automatic backup, in Settings beside Export: which folder, when it
  * last wrote, and, when the browser stops it, why and the one thing to do.
  */
 export default function BackupFolder({

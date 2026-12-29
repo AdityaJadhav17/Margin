@@ -22,7 +22,7 @@
   min-height: 100vh;
 }
 
-/* AC-65.3. A column the height of the window, so the theme button can sit at
+/* AC-65.3. A column the height of the window, so Settings can sit at
    its foot while the page scrolls beside it. */
 .sidebar {
   position: sticky;
@@ -33,11 +33,6 @@
   padding: var(--space-5) var(--space-4);
   background: var(--sidebar-bg);
   border-right: 1px solid var(--border);
-}
-
-/* US-51 and AC-65.3. At the foot, under Data (AC-114.2). */
-.sidebar__theme {
-  margin-top: 2px;
 }
 
 .sidebar__nav {
@@ -72,7 +67,7 @@
   margin-bottom: var(--space-4);
 }
 
-/* AC-114.2. */
+/* AC-116.1. Settings, at the foot, apart from the views. */
 .sidebar__item--foot {
   margin-top: auto;
 }
@@ -232,8 +227,7 @@
 }
 
 /* A row as tall as a finger, with room for the backup dot at its end. */
-.sheet__link,
-.sheet .sidebar__theme {
+.sheet__link {
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -251,8 +245,7 @@
     scale var(--speed) var(--ease-out);
 }
 
-.sheet__link:active,
-.sheet .sidebar__theme:active {
+.sheet__link:active {
   scale: var(--press-scale);
   background: var(--bg);
 }
@@ -260,12 +253,6 @@
 .sheet__link[aria-current='page'] {
   color: var(--text);
   font-weight: 500;
-}
-
-.sheet .sidebar__theme {
-  margin: 0;
-  border-top: 1px solid var(--border);
-  border-radius: 0;
 }
 
 /* The add form sits in the sheet's own card, so it drops its own. */

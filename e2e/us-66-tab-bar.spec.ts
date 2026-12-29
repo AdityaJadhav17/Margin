@@ -46,7 +46,7 @@ test('AC-66.1 four labelled tabs float at the foot of the screen', async ({
   expect(bar.height).toBe(60);
 });
 
-test('AC-66.2 More holds the other views and the theme, and marks itself current', async ({
+test('AC-66.2 More holds the other views, and marks itself current', async ({
   page,
 }) => {
   await page.goto('/');
@@ -55,7 +55,7 @@ test('AC-66.2 More holds the other views and the theme, and marks itself current
   const sheet = page.getByRole('dialog', { name: 'More views' });
   await expect(sheet).toBeVisible();
   await expect(
-    sheet.getByRole('button', { name: 'Switch to dark mode', exact: true }),
+    sheet.getByRole('button', { name: 'Settings', exact: true }),
   ).toBeVisible();
 
   await sheet.getByRole('button', { name: 'Trends', exact: true }).click();

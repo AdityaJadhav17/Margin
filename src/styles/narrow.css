@@ -39,8 +39,6 @@
     background: none;
   }
 
-  /* The page's own title names the view; the theme moves into More. */
-  .sidebar > .sidebar__theme,
   .sidebar__item--tucked {
     display: none;
   }
@@ -171,16 +169,6 @@
 }
 
 @media (max-width: 700px) {
-  /* The theme button in More is a row like the views above it, not a tab. */
-  .sheet .sidebar__theme {
-    flex-direction: row;
-    justify-content: flex-start;
-    height: auto;
-    font-size: 1rem;
-    font-weight: 400;
-    color: var(--text);
-  }
-
   /* A badge asks for attention, so on a phone it is red, as iOS's are. */
   .sheet .sidebar__dot {
     background: var(--danger);

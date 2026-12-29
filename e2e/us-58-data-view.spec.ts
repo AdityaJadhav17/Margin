@@ -1,7 +1,7 @@
 import { test, expect } from './clock';
 import { add, openData } from './helpers';
 
-test('AC-58.1 the data tools are in the Data view only, with the file pickers shown as buttons', async ({
+test('AC-58.1 the data tools are in Settings only, with the file pickers shown as buttons', async ({
   page,
 }) => {
   await page.goto('/');
@@ -13,7 +13,7 @@ test('AC-58.1 the data tools are in the Data view only, with the file pickers sh
 
   await expect(
     page.getByRole('main').getByRole('heading', { level: 1 }),
-  ).toHaveText('Data');
+  ).toHaveText('Settings');
   for (const name of ['Import', 'Add from calendar file']) {
     const input = page.getByLabel(name, { exact: true });
     // The browser's own "Choose File / No file chosen" is out of sight; the
@@ -40,13 +40,13 @@ test('AC-58.1 a file picker reached from the keyboard shows where focus is', asy
   expect(outline).toBe('solid');
 });
 
-test('AC-58.2 a backup that is due marks Data in the sidebar until you export', async ({
+test('AC-58.2 a backup that is due marks Settings in the sidebar until you export', async ({
   page,
 }) => {
   await page.goto('/');
   const data = page
     .getByRole('navigation')
-    .getByRole('button', { name: 'Data', exact: true });
+    .getByRole('button', { name: 'Settings', exact: true });
   await expect(data).not.toHaveAttribute('aria-description');
 
   await add(page, 'Rent');

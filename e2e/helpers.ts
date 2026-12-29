@@ -72,11 +72,23 @@ export function dayName(daysFromToday: number): string {
   });
 }
 
-/** US-58. Export, import and the calendar tools live in the Data view. */
+/** US-58. Export, import and the calendar tools live in Settings. */
 export async function openData(page: Page) {
   await page
     .getByRole('navigation')
-    .getByRole('button', { name: 'Data', exact: true })
+    .getByRole('button', { name: 'Settings', exact: true })
+    .click();
+}
+
+/** US-116. Settings, Appearance. */
+export async function chooseTheme(
+  page: Page,
+  name: 'System' | 'Light' | 'Dark',
+) {
+  await openData(page);
+  await page
+    .getByRole('group', { name: 'Appearance' })
+    .getByRole('button', { name, exact: true })
     .click();
 }
 

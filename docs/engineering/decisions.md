@@ -89,7 +89,7 @@ IndexedDB to "not for the data"; it does not reverse it.
 
 **The cost.** Chromium only: Safari, and so the iPhone, cannot write to
 folders, and the option is hidden there. The browser may ask again for
-permission in a new session; until it is given, backups pause and Data says so.
+permission in a new session; until it is given, backups pause and Settings says so.
 
 ---
 

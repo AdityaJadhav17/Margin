@@ -15,7 +15,7 @@ async function gap(page: Page, above: string, below: string) {
   return b.y - (a.y + a.height);
 }
 
-test('AC-114.1 and AC-114.2 gaps set the groups apart, and Data sits at the foot', async ({
+test('AC-114.1 and AC-114.2 gaps set the groups apart, and Settings sits at the foot', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -33,21 +33,17 @@ test('AC-114.1 and AC-114.2 gaps set the groups apart, and Data sits at the foot
   expect(await gap(page, 'Routine', 'Courses')).toBeGreaterThanOrEqual(16);
   expect(await gap(page, 'Goals', 'Notes')).toBeGreaterThanOrEqual(16);
 
-  const data = (await nav(page, 'Data').boundingBox())!;
-  const theme = (await page
-    .getByRole('button', { name: 'Switch to dark mode', exact: true })
-    .boundingBox())!;
-  expect(theme.y - (data.y + data.height)).toBeCloseTo(2, 0);
-  expect(800 - (theme.y + theme.height)).toBeCloseTo(24, 0);
+  const settings = (await nav(page, 'Settings').boundingBox())!;
+  expect(800 - (settings.y + settings.height)).toBeCloseTo(24, 0);
 });
 
-test('AC-114.2 in a short window Data still stands apart from the groups', async ({
+test('AC-114.2 in a short window Settings still stands apart from the groups', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 440 });
   await page.goto('/');
 
-  expect(await gap(page, 'Trends', 'Data')).toBeGreaterThanOrEqual(16);
+  expect(await gap(page, 'Trends', 'Settings')).toBeGreaterThanOrEqual(16);
 });
 
 for (const width of [1280, 375]) {
