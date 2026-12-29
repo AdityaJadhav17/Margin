@@ -428,6 +428,9 @@
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+    /* Safari does not clamp a button, so this stops it at two lines and the
+       4px of padding. It shows no ellipsis there. */
+    max-height: calc(2lh + 4px);
     white-space: normal;
     overflow-wrap: anywhere;
   }
