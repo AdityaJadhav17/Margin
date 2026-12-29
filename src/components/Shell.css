@@ -84,6 +84,14 @@
   }
 }
 
+/* AC-115.1. The shortcut, where you would learn it. */
+.sidebar__keys {
+  margin-left: auto;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
 /* AC-58.2. A backup is due: a dot at the end of the row, which stays beside
    the icon when a narrow screen hides the labels. */
 .sidebar__dot {

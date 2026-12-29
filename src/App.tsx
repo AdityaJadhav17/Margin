@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import AddItemForm from './components/AddItemForm';
 import BackupFolder from './components/BackupFolder';
 import BulkAdd from './components/BulkAdd';
@@ -11,6 +11,7 @@ import CourseList from './components/CourseList';
 import Dashboard from './components/Dashboard';
 import EmptyState from './components/EmptyState';
 import ErrorState from './components/ErrorState';
+import Find from './components/Find';
 import GoalList from './components/GoalList';
 import NotesView from './components/NotesView';
 import ItemRow from './components/ItemRow';
@@ -25,6 +26,7 @@ import ThemePicker from './components/ThemePicker';
 import TrendsView from './components/TrendsView';
 import { backupNotice } from './domain/backup';
 import { now, toDateValue } from './domain/dates';
+import type { Hit } from './domain/find';
 import { calendarFilename, toCalendar } from './domain/ics';
 import { exportFilename, parseImport, serialize } from './domain/transfer';
 import { dailySeries } from './domain/trends';
@@ -32,6 +34,14 @@ import type { Database } from './domain/types';
 import { useAutoBackup } from './state/useAutoBackup';
 import { useDatabase } from './state/useDatabase';
 import { useSync } from './state/useSync';
+
+/** AC-115.4. The view each kind of thing opens in. */
+const OPENS_IN: Record<Hit['kind'], View> = {
+  item: 'calendar',
+  course: 'courses',
+  goal: 'goals',
+  note: 'notes',
+};
 
 export default function App() {
   const { db, undoMessage, undo, storageError, actions, lockChanges } =
@@ -59,6 +69,35 @@ export default function App() {
   const [filter, setFilter] = useState<Filter>('all');
   const [courseFilter, setCourseFilter] = useState<string | null>(null);
   const titleRef = useRef<HTMLInputElement>(null);
+  // US-115. Whether Find is open, and what it last opened. The latter is
+  // forgotten on leaving, so each view starts as it always did.
+  const [finding, setFinding] = useState(false);
+  const [found, setFound] = useState<Hit | null>(null);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key.toLowerCase() !== 'k' || event.shiftKey || event.altKey)
+        return;
+      if (!event.ctrlKey && !event.metaKey) return;
+      // Chrome's own Ctrl+K goes to the address bar.
+      event.preventDefault();
+      setFinding(true);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // AC-115.4. A course or goal has no page of its own, so its card takes focus.
+  useEffect(() => {
+    if (found?.kind === 'course' || found?.kind === 'goal') {
+      document.getElementById(`card-${found.id}`)?.focus();
+    }
+  }, [found]);
+
+  function go(to: View) {
+    setFound(null);
+    setView(to);
+  }
 
   // AC-67.4. The undo message lives in the top layer, like the calendar's
   // open day, and comes to the front whenever it changes. Otherwise a day
@@ -75,7 +114,7 @@ export default function App() {
 
   if (db === null) {
     return (
-      <Shell view={view} onNavigate={setView}>
+      <Shell view={view} onNavigate={go}>
         <ErrorState />
       </Shell>
     );
@@ -186,13 +225,15 @@ export default function App() {
   return (
     <Shell
       view={view}
-      onNavigate={setView}
+      onNavigate={go}
+      onFind={() => setFinding(true)}
       backupDue={backup !== null}
       onAdd={actions.addItem}
       courses={db.courses}
     >
       {view === 'calendar' ? (
         <CalendarView
+          chosen={found?.kind === 'item' ? found : null}
           items={db.items}
           now={current}
           onMove={(item, dueAt) =>
@@ -262,6 +303,7 @@ export default function App() {
           onLock={actions.lockNote}
           onUnlock={actions.unlockNote}
           onRekey={actions.rekeyNotes}
+          chosen={found?.kind === 'note' ? found : null}
         />
       ) : view === 'goals' ? (
         <GoalList
@@ -419,7 +461,7 @@ export default function App() {
             items={db.items}
             tasks={db.tasks}
             now={current}
-            onRoutine={() => setView('routine')}
+            onRoutine={() => go('routine')}
           />
 
           {/*
@@ -475,6 +517,17 @@ export default function App() {
             <EmptyState onAddFirst={() => titleRef.current?.focus()} />
           )}
         </>
+      )}
+
+      {finding && (
+        <Find
+          db={db}
+          onClose={() => setFinding(false)}
+          onChoose={(hit) => {
+            setFound(hit);
+            setView(OPENS_IN[hit.kind]);
+          }}
+        />
       )}
 
       {storageError && (

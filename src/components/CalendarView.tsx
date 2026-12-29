@@ -6,6 +6,7 @@ import {
   dayLabel,
   weekdayMonth,
   gridDate,
+  localDay,
   monthLabel,
   monthValue,
   moveToDay,
@@ -53,6 +54,11 @@ interface CalendarViewProps {
   onAdd: (draft: ItemDraft) => boolean;
   /** AC-60.4. In the order added, which is what picks each one's colour. */
   courses: Course[];
+  /**
+   * AC-115.4. The deadline Find chose, whose day opens. A new object each
+   * time, so choosing the same one again opens it again.
+   */
+  chosen?: { id: string } | null;
 }
 
 /**
@@ -76,6 +82,7 @@ export default function CalendarView({
   renderDay,
   onAdd,
   courses,
+  chosen = null,
 }: CalendarViewProps) {
   const [month, setMonth] = useState(() => monthValue(now));
   // AC-39.3. There is no undo, so a drop that lands on the wrong day has to
@@ -114,6 +121,16 @@ export default function CalendarView({
     setOpened(null);
     setMonth(shiftMonth(month, by));
   }
+
+  useLayoutEffect(() => {
+    const item = items.find((one) => one.id === chosen?.id);
+    if (!item) return;
+    const day = localDay(item.dueAt);
+    setMonth(day.slice(0, 7));
+    setOpened(day);
+    // Only a new choice opens a day; an edit to the item must not.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chosen]);
 
   // AC-53.1. Native popover: the top layer, Escape and a click outside for
   // free, and CSS anchor positioning keeps it by its cell. React 18 does not

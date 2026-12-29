@@ -43,7 +43,11 @@ test('AC-13.3 Tab reaches every sidebar item, in the order displayed', async ({
   // AC-42.2 put the skip link first, so the sidebar starts one Tab later.
   await page.keyboard.press('Tab');
 
-  for (const { label } of VIEWS) {
+  // AC-115.6. Find sits just above Settings.
+  const labels = VIEWS.flatMap(({ id, label }) =>
+    id === 'settings' ? ['Find', label] : [label],
+  );
+  for (const label of labels) {
     await page.keyboard.press('Tab');
     await expect(
       page.getByRole('button', { name: label, exact: true }),

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { now, toDateValue } from '../domain/dates';
 import type { Course, ItemDraft } from '../domain/types';
@@ -97,6 +97,7 @@ const GROUP_ENDS: View[] = ['routine', 'goals', 'trends'];
 
 const MORE = 'M5 12h.01M12 12h.01M19 12h.01';
 const PLUS = 'M12 5v14M5 12h14';
+const LENS = 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5';
 
 interface ShellProps {
   view: View;
@@ -111,6 +112,8 @@ interface ShellProps {
   onAdd?: (draft: ItemDraft) => boolean;
   /** AC-78.1. So the + sheet can offer Course, as Home's form does. */
   courses?: Course[];
+  /** AC-115.6. Opens Find. Without it there is no row for it. */
+  onFind?: () => void;
 }
 
 export default function Shell({
@@ -120,6 +123,7 @@ export default function Shell({
   backupDue = false,
   onAdd,
   courses = [],
+  onFind,
 }: ShellProps) {
   // AC-66.2 and AC-66.3. Which of the phone's two sheets is open, if any.
   const [sheet, setSheet] = useState<'more' | 'add' | null>(null);
@@ -140,31 +144,46 @@ export default function Shell({
 
         <nav className="sidebar__nav" aria-label="Views">
           {VIEWS.map(({ id, label, icon }) => (
-            <button
-              className={`sidebar__item ${
-                view === id ? 'sidebar__item--current' : ''
-              } ${TUCKED.includes(id) ? 'sidebar__item--tucked' : ''} ${
-                GROUP_ENDS.includes(id) ? 'sidebar__item--group-end' : ''
-              } ${id === 'settings' ? 'sidebar__item--foot' : ''}`}
-              key={id}
-              type="button"
-              aria-current={view === id ? 'page' : undefined}
-              // The name stays "Settings"; the reminder is its description.
-              aria-description={
-                id === 'settings' && backupDue ? 'Backup due' : undefined
-              }
-              onClick={() => onNavigate(id)}
-            >
-              <Icon path={icon} />
-              {/*
+            <Fragment key={id}>
+              {id === 'settings' && onFind && (
+                <button
+                  className="sidebar__item sidebar__item--tucked sidebar__item--foot"
+                  type="button"
+                  aria-keyshortcuts="Control+K Meta+K"
+                  onClick={onFind}
+                >
+                  <Icon path={LENS} />
+                  <span className="sidebar__label">Find</span>
+                  <kbd className="sidebar__keys" aria-hidden="true">
+                    Ctrl K
+                  </kbd>
+                </button>
+              )}
+              <button
+                className={`sidebar__item ${
+                  view === id ? 'sidebar__item--current' : ''
+                } ${TUCKED.includes(id) ? 'sidebar__item--tucked' : ''} ${
+                  GROUP_ENDS.includes(id) ? 'sidebar__item--group-end' : ''
+                } ${id === 'settings' && !onFind ? 'sidebar__item--foot' : ''}`}
+                type="button"
+                aria-current={view === id ? 'page' : undefined}
+                // The name stays "Settings"; the reminder is its description.
+                aria-description={
+                  id === 'settings' && backupDue ? 'Backup due' : undefined
+                }
+                onClick={() => onNavigate(id)}
+              >
+                <Icon path={icon} />
+                {/*
                 Wrapped so a narrow screen can style the words apart from the
                 icon. A bare text node cannot be targeted by CSS.
               */}
-              <span className="sidebar__label">{label}</span>
-              {id === 'settings' && backupDue && (
-                <span className="sidebar__dot" aria-hidden="true" />
-              )}
-            </button>
+                <span className="sidebar__label">{label}</span>
+                {id === 'settings' && backupDue && (
+                  <span className="sidebar__dot" aria-hidden="true" />
+                )}
+              </button>
+            </Fragment>
           ))}
           {/* AC-66.2. A phone's fourth tab; a wide screen hides it. Current
               while you are on any view it holds, and it carries the dot of
@@ -207,6 +226,21 @@ export default function Shell({
           {(close) => (
             <>
               <ul className="sheet__links">
+                {onFind && (
+                  <li>
+                    <button
+                      className="sheet__link"
+                      type="button"
+                      onClick={() => {
+                        close();
+                        onFind();
+                      }}
+                    >
+                      <Icon path={LENS} size={22} />
+                      Find
+                    </button>
+                  </li>
+                )}
                 {VIEWS.filter(({ id }) => TUCKED.includes(id)).map(
                   ({ id, label, icon }) => (
                     <li key={id}>

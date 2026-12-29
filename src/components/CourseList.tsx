@@ -214,7 +214,13 @@ export default function CourseList({
       ) : (
         <ul className="course-list">
           {courses.map((course) => (
-            <li className="course" key={course.id}>
+            // AC-115.4. The id and tabIndex let Find put focus on it.
+            <li
+              className="course"
+              key={course.id}
+              id={`card-${course.id}`}
+              tabIndex={-1}
+            >
               {editing === course.id ? (
                 // AC-77.1. The card becomes its form, so it is plain which
                 // course is changing.

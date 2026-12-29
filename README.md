@@ -28,6 +28,11 @@ its foot. With no choice made there, light and dark follow your system. On a
 phone-sized window the sidebar becomes a floating tab bar, with the rarer views
 under More and a + for adding from anywhere.
 
+**Find** goes to anything by a word of it: Ctrl+K anywhere, or its row in the
+sidebar or under More. It looks through open deadlines, courses, goals and
+notes, and a locked note only by its title. A deadline opens its day in the
+calendar, ready to tick or change.
+
 **Home** holds anything with a date and a consequence: a midterm, rent, a
 dentist appointment, a friend's birthday. It opens on today's date and one line
 that says how the day stands: "2 due today · 1 overdue · 4 this week". While
