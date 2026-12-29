@@ -29,4 +29,5 @@
 @import './components/ItemRow.panel.css';
 @import './components/BulkAdd.css';
 @import './components/CategoryFilter.css';
+@import './components/Find.css';
 @import './styles/forced.css';

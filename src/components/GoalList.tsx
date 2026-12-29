@@ -73,6 +73,9 @@ export default function GoalList({
       <li
         className={goal.achievedAt ? 'goal goal--achieved' : 'goal'}
         key={goal.id}
+        id={`card-${goal.id}`}
+        // AC-115.4. So Find can put focus on it.
+        tabIndex={-1}
       >
         <div className="card__head">
           <h3 className="goal__name">{goal.name}</h3>

@@ -55,6 +55,11 @@ interface NotesViewProps {
   onUnlock: (id: string, body: string) => void;
   /** AC-86.3. Stores a new lock and every note under it; false if refused. */
   onRekey: (lock: Lock, notes: Resealed[]) => boolean;
+  /**
+   * AC-115.4. The note Find chose. A new object each time, so choosing the
+   * same note again opens it again; the view stays mounted, so it keeps its key.
+   */
+  chosen?: { id: string } | null;
 }
 
 /**
@@ -77,6 +82,7 @@ export default function NotesView({
   onLock,
   onUnlock,
   onRekey,
+  chosen = null,
 }: NotesViewProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   // AC-80.8. A phone shows one pane at a time; this says which.
@@ -162,6 +168,10 @@ export default function NotesView({
     shown.current = openKey;
     if (drafting) editor.focus();
   });
+
+  useLayoutEffect(() => {
+    if (chosen) choose(chosen.id);
+  }, [chosen]);
 
   function relock() {
     setKey(null);

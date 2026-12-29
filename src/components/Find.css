@@ -1,0 +1,91 @@
+/* ---------- Find (US-115) ---------- */
+
+.find {
+  width: min(36rem, calc(100vw - 2 * var(--space-4)));
+  max-height: 70dvh;
+  /* Near the top, so the list grows down and the field stays put. */
+  margin: max(12vh, env(safe-area-inset-top, 0px)) auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.08);
+}
+
+.find[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.find::backdrop {
+  background: rgb(0 0 0 / 0.32);
+}
+
+/* 16px, or iOS zooms into it (AC-66.6). */
+.find__box {
+  flex: none;
+  height: 3rem;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+/* The only field in the box and always focused, so a ring says nothing. */
+.find__box:focus-visible {
+  outline: none;
+}
+
+.find__hits {
+  margin: 0;
+  padding: var(--space-2);
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.find__hit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  /* Seen only in a Windows contrast theme, which drops the fill. */
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.find__hit[aria-selected='true'] {
+  background: var(--bg);
+  outline-color: var(--border);
+}
+
+.find__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.find__detail {
+  flex: none;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.find__none {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.find__none:not(:empty) {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--border);
+}
