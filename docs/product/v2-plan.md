@@ -425,3 +425,4 @@ passed 1,300 lines.
 - [US-110, one accent per screen](stories/US-110.md)
 - [US-111, a message instead of a white screen](stories/US-111.md)
 - [US-112, the leftovers](stories/US-112.md)
+- [US-113, the punched sheet](stories/US-113.md)
