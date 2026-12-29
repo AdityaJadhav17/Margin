@@ -36,10 +36,11 @@ export const VIEWS: { id: View; label: string; icon: string }[] = [
     label: 'Calendar',
     icon: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 9h16M8 3v3M16 3v3',
   },
+  // US-88. The daily checklist, beside the days it belongs to (AC-114.1).
   {
-    id: 'goals',
-    label: 'Goals',
-    icon: 'M12 2v20M2 12h20M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z',
+    id: 'routine',
+    label: 'Routine',
+    icon: 'M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17',
   },
   {
     id: 'courses',
@@ -47,9 +48,9 @@ export const VIEWS: { id: View; label: string; icon: string }[] = [
     icon: 'M4 4h11a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 6v14a2 2 0 0 0-2-2',
   },
   {
-    id: 'reflections',
-    label: 'Reflections',
-    icon: 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01',
+    id: 'goals',
+    label: 'Goals',
+    icon: 'M12 2v20M2 12h20M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z',
   },
   // US-80. Beside Reflections: the other view you write in.
   {
@@ -57,11 +58,10 @@ export const VIEWS: { id: View; label: string; icon: string }[] = [
     label: 'Notes',
     icon: 'M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 10h6M9 14h6M9 18h3',
   },
-  // US-88. The daily checklist, beside the other views you write in.
   {
-    id: 'routine',
-    label: 'Routine',
-    icon: 'M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17',
+    id: 'reflections',
+    label: 'Reflections',
+    icon: 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01',
   },
   {
     id: 'trends',
@@ -88,6 +88,12 @@ const TUCKED: View[] = [
   'trends',
   'data',
 ];
+
+/**
+ * AC-114.1. The last view of each group, which leaves a gap after it: what is
+ * on, what it is for, then what you write and look back on.
+ */
+const GROUP_ENDS: View[] = ['routine', 'goals', 'trends'];
 
 const MORE = 'M5 12h.01M12 12h.01M19 12h.01';
 const PLUS = 'M12 5v14M5 12h14';
@@ -137,7 +143,9 @@ export default function Shell({
             <button
               className={`sidebar__item ${
                 view === id ? 'sidebar__item--current' : ''
-              } ${TUCKED.includes(id) ? 'sidebar__item--tucked' : ''}`}
+              } ${TUCKED.includes(id) ? 'sidebar__item--tucked' : ''} ${
+                GROUP_ENDS.includes(id) ? 'sidebar__item--group-end' : ''
+              } ${id === 'data' ? 'sidebar__item--foot' : ''}`}
               key={id}
               type="button"
               aria-current={view === id ? 'page' : undefined}

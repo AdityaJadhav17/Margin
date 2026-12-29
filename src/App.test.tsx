@@ -2041,13 +2041,13 @@ function storedNotes() {
   return (JSON.parse(raw) as { notes: { body: string }[] }).notes;
 }
 
-test('AC-80.1 Notes is in the sidebar, after Reflections', () => {
+test('AC-80.1 and AC-114.1 Notes is in the sidebar, before Reflections', () => {
   render(<App />);
 
   const names = within(screen.getByRole('navigation'))
     .getAllByRole('button')
     .map((button) => button.textContent);
-  expect(names.indexOf('Notes')).toBe(names.indexOf('Reflections') + 1);
+  expect(names.indexOf('Notes')).toBe(names.indexOf('Reflections') - 1);
 });
 
 test('AC-80.7 a note is stored as you type and is there after a reload', async () => {
@@ -2259,13 +2259,13 @@ function storedTasks() {
   ).tasks;
 }
 
-test('AC-88.1 Routine is in the sidebar, after Notes', () => {
+test('AC-88.1 and AC-114.1 Routine is in the sidebar, after Calendar', () => {
   render(<App />);
 
   const names = within(screen.getByRole('navigation'))
     .getAllByRole('button')
     .map((button) => button.textContent);
-  expect(names.indexOf('Routine')).toBe(names.indexOf('Notes') + 1);
+  expect(names.indexOf('Routine')).toBe(names.indexOf('Calendar') + 1);
 });
 
 test('AC-88.3 and AC-88.7 a task and its tick today survive a reload', async () => {

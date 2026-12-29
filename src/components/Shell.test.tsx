@@ -252,3 +252,40 @@ test('AC-89.3 the phone add sheet keeps what was typed when it closes', async ()
     expect.objectContaining({ title: 'CSE 120 HW 1' }),
   );
 });
+
+test('AC-114.1 and AC-114.3 the views, and the More sheet, are in order of what they are for', async () => {
+  const user = userEvent.setup();
+  render(
+    <Shell view="home" onNavigate={noop}>
+      <p>content</p>
+    </Shell>,
+  );
+  const names = (box: HTMLElement) =>
+    within(box)
+      .getAllByRole('button')
+      .map((button) => button.textContent);
+
+  expect(names(screen.getByRole('navigation', { name: 'Views' }))).toEqual([
+    'Home',
+    'Calendar',
+    'Routine',
+    'Courses',
+    'Goals',
+    'Notes',
+    'Reflections',
+    'Trends',
+    'Data',
+    'More',
+  ]);
+
+  await user.click(screen.getByRole('button', { name: 'More' }));
+  expect(names(screen.getByRole('dialog', { name: 'More views' }))).toEqual([
+    'Routine',
+    'Courses',
+    'Notes',
+    'Reflections',
+    'Trends',
+    'Data',
+    'Dark mode',
+  ]);
+});
