@@ -39,6 +39,20 @@ test.describe('with the system in light mode', () => {
     await page.goto('/');
     await chooseTheme(page, 'Dark');
     await expect.poll(() => background(page)).toBe(DARK_BG);
+    // The controls fade to their new colours; measured on the way they fail.
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document
+              .getAnimations()
+              .filter(
+                (one) =>
+                  one instanceof CSSTransition && one.playState === 'running',
+              ).length,
+        ),
+      )
+      .toBe(0);
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
