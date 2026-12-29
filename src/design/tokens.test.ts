@@ -271,3 +271,34 @@ test('AC-112.3 no two unit tests share a US-108 criterion', () => {
   expect(found.size, 'titles were read').toBeGreaterThan(0);
   expect(repeated).toEqual([]);
 });
+
+/** AC-112.5. What floats over the page, and how each is set apart in dark. */
+const FLOATING: [string, string, string][] = [
+  ['CalendarView.css', '.calendar__day', 'border: 1px solid var(--border);'],
+  [
+    'AddItemForm.css',
+    '.form--quick .form__more',
+    'border: 1px solid var(--accent);',
+  ],
+  ['TrendsView.css', '.chart__readout', 'border: 1px solid var(--border);'],
+  ['narrow.css', '.sidebar__nav', 'border: 1px solid var(--border);'],
+  ['narrow.css', '.sidebar__add', 'background: var(--primary);'],
+  ['status.css', '.toast', 'background: var(--text);'],
+  ['Shell.css', '.sheet', 'border: 1px solid var(--border);'],
+  ['Shell.css', '.skip', 'background: var(--accent);'],
+];
+
+test('AC-112.5 every floating thing has a hairline or a filled colour', () => {
+  const gaps = FLOATING.flatMap(([file, selector, wanted]) => {
+    // Without its comments, so a rule that is commented out does not count.
+    const text = Object.entries(sheets)
+      .find(([f]) => f.endsWith(file))![1]
+      .replace(/\/\*[\s\S]*?\*\//g, '');
+    // The first rule of that name: the base one, before any state or media.
+    const rule = text.split(selector + ' {')[1]?.split('}')[0];
+    if (rule === undefined) return [`${file} ${selector}: rule not found`];
+    return rule.includes(wanted) ? [] : [`${file} ${selector}: no ${wanted}`];
+  });
+
+  expect(gaps).toEqual([]);
+});

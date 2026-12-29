@@ -163,7 +163,9 @@
   padding: var(--space-5) var(--space-4)
     calc(env(safe-area-inset-bottom, 0px) + var(--space-4));
   overflow: auto;
-  border: 0;
+  /* AC-112.5. A hairline: a soft shadow does not show on a dark page. */
+  border: 1px solid var(--border);
+  border-bottom: 0;
   border-radius: 16px 16px 0 0;
   background: var(--surface);
   color: var(--text);
