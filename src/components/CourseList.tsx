@@ -228,14 +228,14 @@ export default function CourseList({
               ) : (
                 <>
                   <div className="card__head">
-                    <h3 className="course__name">
+                    <h2 className="course__name">
                       {/* AC-60.3. The colour it has on Home and the calendar. */}
                       <span
                         className={`item__dot item__dot--${(courses.indexOf(course) % 4) + 1}`}
                         aria-hidden="true"
                       />
                       {course.name}
-                    </h3>
+                    </h2>
                     <MoreButton
                       name={course.name}
                       open={more === course.id}

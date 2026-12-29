@@ -68,7 +68,7 @@ export default function ReflectionView({
         </div>
       )}
 
-      <h3 className="reflections__heading">Past days</h3>
+      <h2 className="reflections__heading">Past days</h2>
 
       {past.length === 0 ? (
         <p className="reflections__empty">Nothing recorded yet</p>

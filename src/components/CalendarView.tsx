@@ -307,7 +307,7 @@ export default function CalendarView({
           key={openCell.day}
         >
           <div className="calendar__day-bar">
-            <h3 className="calendar__day-title" id="calendar-day">
+            <h2 className="calendar__day-title" id="calendar-day">
               <span className="visually-hidden">{dayLabel(openCell.day)}</span>
               <span className="calendar__day-number" aria-hidden="true">
                 {Number(openCell.day.slice(-2))}
@@ -320,7 +320,7 @@ export default function CalendarView({
                   {weekdayMonth(openCell.day).month}
                 </span>
               </span>
-            </h3>
+            </h2>
             <button
               className="calendar__move"
               type="button"
@@ -350,9 +350,9 @@ export default function CalendarView({
           {/* AC-75.4. Under what is still due, and nothing to edit. */}
           {openCell.done.length > 0 && (
             <>
-              <h4 className="calendar__day-done-title" id="calendar-day-done">
+              <h3 className="calendar__day-done-title" id="calendar-day-done">
                 Done
-              </h4>
+              </h3>
               <ul
                 className="calendar__day-done"
                 aria-labelledby="calendar-day-done"
