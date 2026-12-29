@@ -79,7 +79,7 @@ test('AC-62.5 the list starts one step below the add field, with no reserved gap
 }) => {
   await page.goto('/');
   await add(page, 'Rent', 1);
-  await page.getByRole('heading', { level: 1 }).first().click();
+  await page.getByRole('heading', { name: 'Tuesday, September 15' }).click();
 
   const form = (await page
     .getByLabel('Title', { exact: true })
