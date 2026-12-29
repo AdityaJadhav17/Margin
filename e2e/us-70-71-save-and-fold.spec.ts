@@ -22,7 +22,7 @@ test('AC-70.1 a renamed item is kept when you click away, with no Save', async (
   await expect(page.getByRole('button', { name: /^Save/ })).toHaveCount(0);
 
   await page.getByLabel('Title for Midterm', { exact: true }).fill('Midterm 1');
-  await page.getByRole('heading', { level: 1 }).first().click();
+  await page.getByRole('heading', { name: 'Tuesday, September 15' }).click();
 
   await page.reload();
   await expect(

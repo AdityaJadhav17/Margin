@@ -40,7 +40,6 @@
   }
 
   /* The page's own title names the view; the theme moves into More. */
-  .sidebar__title,
   .sidebar > .sidebar__theme,
   .sidebar__item--tucked {
     display: none;

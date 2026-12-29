@@ -37,3 +37,24 @@ test('AC-96.3 the manifest and the iPhone icon are linked, and every icon is the
     expect(sizeOf(`public${icon.src}`)).toBe(icon.sizes);
   }
 });
+
+test('AC-113.1 the logo is three holes and a rule, flat, in two colours', () => {
+  const svg = read('public/icon.svg');
+  expect(svg).not.toMatch(/gradient/i);
+  expect(svg.match(/<circle/g)).toHaveLength(3);
+  expect([...new Set(svg.match(/#[0-9a-f]{6}/g))].sort()).toEqual([
+    '#0f766e',
+    '#fafaf7',
+  ]);
+});
+
+test('AC-113.2 the installed app gets its icons under new names', () => {
+  const { icons } = JSON.parse(read('public/manifest.webmanifest'));
+  expect(icons.map((icon) => icon.src)).toEqual([
+    '/icons/sheet-192.png',
+    '/icons/sheet-512.png',
+    '/icons/sheet-maskable-512.png',
+  ]);
+  expect(read('public/sw.js')).toContain("'/icons/sheet-192.png'");
+  expect(existsSync('public/icons/icon-192.png')).toBe(false);
+});

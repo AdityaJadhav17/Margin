@@ -37,7 +37,9 @@ test('AC-66.1 four labelled tabs float at the foot of the screen', async ({
     await expect(tab(page, name)).toContainText(name);
   }
   await expect(tab(page, 'Courses')).toBeHidden();
-  await expect(page.getByRole('heading', { name: 'Margin' })).toBeHidden();
+  // Out of sight, though a screen reader still finds it (AC-113.3).
+  const title = page.getByRole('heading', { name: 'Margin', exact: true });
+  expect((await title.boundingBox())!.width).toBeLessThanOrEqual(1);
 
   const bar = (await tabs(page).boundingBox())!;
   expect(bar.y + bar.height).toBeGreaterThan(844 - 24);

@@ -1,6 +1,6 @@
 # Margin
 
-<img src="public/icons/icon-192.png" alt="" width="96" align="right" />
+<img src="public/icons/sheet-192.png" alt="" width="96" align="right" />
 
 [![CI](https://github.com/AdityaJadhav17/Margin/actions/workflows/ci.yml/badge.svg)](https://github.com/AdityaJadhav17/Margin/actions/workflows/ci.yml)
 
