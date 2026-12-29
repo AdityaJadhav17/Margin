@@ -135,8 +135,9 @@
   background: var(--course-4);
 }
 
-/* A note you wrote, readable without opening the row; the line ends in an
-   ellipsis rather than wrapping. */
+/* A note you wrote, readable without opening the row, or the goal's name
+   (AC-108.6, on purpose); the line ends in an ellipsis rather than
+   wrapping. */
 .item__written {
   overflow: hidden;
   text-overflow: ellipsis;

@@ -21,6 +21,8 @@
  * its widest number and the dates line up under the plot, not the scale.
  */
 .chart {
+  /* AC-112.8. The plot and its scale both read this one height. */
+  --chart-height: 96px;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: var(--space-2);
@@ -35,7 +37,12 @@
   display: contents;
 }
 
+/* AC-112.8. The plot pads 6 of its 80 units top and bottom, so the labels move
+   in by that share of the height (plus the 1px border), less half a line, to
+   meet the gridlines. A margin, because on the short chart that comes out
+   under zero, which padding cannot be. */
 .chart__scale {
+  margin-block: calc(var(--chart-height) * 6 / 80 + 1px - 0.5lh);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -55,18 +62,12 @@
 .chart__svg {
   display: block;
   width: 100%;
-  height: 96px;
+  height: var(--chart-height);
 }
 
 /* AC-108.8. The first chart is the moment; the others are quiet. */
-.chart:first-of-type .chart__svg {
-  height: 240px;
-}
-
-/* The plot pads 6 of 80 units top and bottom, so at 240px the labels move in
-   18px (plus the 1px border), less half a line, to meet the gridlines. */
-.chart:first-of-type .chart__scale {
-  padding-block: calc(240px * 6 / 80 + 1px - 0.5lh);
+.chart:first-of-type {
+  --chart-height: 240px;
 }
 
 .chart__fill {

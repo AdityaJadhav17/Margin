@@ -333,3 +333,93 @@ test('AC-112.7 on a phone the Week column is narrow and still says how many are 
   const heavy = page.getByRole('cell', { name: '12 due, heavy', exact: true });
   expect(await heavy.evaluate(spill), 'at 150% text').toBeLessThanOrEqual(0);
 });
+
+test('AC-112.8 each Trends scale lines up with its gridlines, from one height', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.evaluate(
+    ([items, reflections]) => {
+      localStorage.setItem(
+        'personal-tracker/v1',
+        JSON.stringify({
+          version: 11,
+          items,
+          goals: [],
+          courses: [],
+          reflections,
+          notes: [],
+          lastBackupAt: null,
+          lock: null,
+          tasks: [],
+          deleted: [],
+        }),
+      );
+    },
+    [
+      [-3, -2].map((day) => ({
+        ...row(`done${day}`, `Done ${day}`, at(day, 12, 0), null),
+        status: 'done',
+        completedAt: at(day, 12, 0),
+      })),
+      [-3, -2, -1].map((day) => {
+        const id = at(day, 12, 0).slice(0, 10);
+        const stamp = at(day, 12, 0);
+        return {
+          id,
+          day: id,
+          score: day + 6,
+          note: '',
+          createdAt: stamp,
+          changedAt: stamp,
+        };
+      }),
+    ] as const,
+  );
+  await page.reload();
+  await page.getByRole('button', { name: 'Trends', exact: true }).click();
+  const charts = page.locator('.chart');
+  await expect(charts).toHaveCount(2);
+
+  /** The chart's height, and each label's middle less its gridline's. */
+  const measure = (chart: Element) => {
+    const mids = (selector: string) =>
+      [...chart.querySelectorAll(selector)].map((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top + r.height / 2;
+      });
+    const lines = mids('.chart__axis');
+    return {
+      height: chart.querySelector('.chart__svg')!.getBoundingClientRect()
+        .height,
+      off: mids('.chart__scale span').map((mid, i) => mid - lines[i]!),
+    };
+  };
+  const level = async (index: number, height: number) => {
+    const found = await charts.nth(index).evaluate(measure);
+    expect(found.height, `chart ${index} height`).toBe(height);
+    expect(found.off, `chart ${index} labels`).toHaveLength(2);
+    for (const off of found.off) {
+      expect(Math.abs(off), `chart ${index} off by ${off}`).toBeLessThanOrEqual(
+        2,
+      );
+    }
+  };
+  await level(0, 240);
+  await level(1, 96);
+
+  // Larger text makes the labels taller, not lower.
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '24px';
+  });
+  await level(0, 240);
+  await level(1, 96);
+
+  // One value moves the plot and its scale together.
+  await charts
+    .first()
+    .evaluate((el: HTMLElement) =>
+      el.style.setProperty('--chart-height', '160px'),
+    );
+  await level(0, 160);
+});
