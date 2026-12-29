@@ -10,6 +10,42 @@
 const CACHE = 'margin';
 /** AC-103.1. How long a page waits for the laptop before the kept copy opens. */
 const WAIT_FOR_LAPTOP = 3000;
+/**
+ * AC-111.1. What opens when the laptop does not answer and no copy is kept: a
+ * message, not a white screen. No script, loads nothing, its own CSP, and the
+ * system's light or dark.
+ */
+const NO_COPY = `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 2rem 1.5rem; font: 1rem/1.5 system-ui, sans-serif; background: #fafaf7; color: #1c1b18; }
+  h1 { font-size: 1.5rem; font-weight: 500; line-height: 1.25; }
+  p { color: #54534f; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #151513; color: #edece8; }
+    p { color: #a3a29e; }
+  }
+</style>
+<h1>Margin can't reach the laptop</h1>
+<p>There is no copy saved on this phone yet. Open Margin once with Tailscale on and the laptop awake, and it will open here after that.</p>
+</html>`;
+
+/** AC-111.2. Built on each use and handed to the page, never passed to keepPage. */
+const noCopy = () =>
+  new Response(NO_COPY, {
+    status: 503,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Content-Security-Policy':
+        "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
+
 const SHELL = [
   '/theme.js',
   '/manifest.webmanifest',
@@ -105,8 +141,7 @@ self.addEventListener('fetch', (event) => {
     );
     event.respondWith(
       Promise.race([fresh, late]).catch(
-        async () =>
-          (await caches.match('/')) ?? fresh.catch(() => Response.error()),
+        async () => (await caches.match('/')) ?? fresh.catch(noCopy),
       ),
     );
     return;
