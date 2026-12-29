@@ -33,6 +33,7 @@
 
 .calendar__moves {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
@@ -370,6 +371,17 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   gap: var(--space-2);
+}
+
+/* AC-117.1. The date and button leave a phone no room beside the name. */
+@media (max-width: 700px) {
+  .item__step-add {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .item__step-add > :first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 /* AC-48.1. Where a dragged item would land. Instant: it tracks the pointer. */

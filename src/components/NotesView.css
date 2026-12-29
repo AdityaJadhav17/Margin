@@ -36,10 +36,6 @@
   border-radius: var(--radius);
 }
 
-.notes__search::placeholder {
-  color: var(--text-muted);
-}
-
 .notes__group + .notes__group {
   margin-top: var(--space-4);
 }

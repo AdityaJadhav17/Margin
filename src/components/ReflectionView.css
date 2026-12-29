@@ -11,14 +11,16 @@
    the ends. */
 .scores {
   display: flex;
+  /* AC-117.4. As the filters do: with large type, a second line. */
+  flex-wrap: wrap;
   margin-bottom: var(--space-4);
 }
 
 .score {
   flex: 1 1 0;
-  min-width: 0;
+  min-width: max-content;
   margin-left: -1px;
-  padding: var(--space-3) var(--space-2);
+  padding: var(--space-3) var(--space-1);
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--text);

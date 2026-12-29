@@ -12,6 +12,8 @@
 
 .filter {
   display: flex;
+  /* AC-117.4. Large type takes a second line rather than the page's width. */
+  flex-wrap: wrap;
   gap: var(--space-1);
 }
 

@@ -1,0 +1,45 @@
+/* ---------- Fingers (US-117) ---------- */
+
+/*
+ * AC-117.3. By pointer, not by width: a tablet is wide and still touched, and
+ * a narrow window on a laptop still has a mouse. The two control heights grow
+ * to a fingertip's 44px and 36px, and everything built on them follows.
+ */
+@media (pointer: coarse) {
+  :root {
+    --control: 2.75rem;
+    --control-small: 2.25rem;
+  }
+
+  .item,
+  .task {
+    min-height: 2.75rem;
+  }
+
+  /* The circle looks the same; the space around it answers too. */
+  .item__done {
+    position: relative;
+  }
+
+  .item__done::after {
+    content: '';
+    position: absolute;
+    inset: -12px;
+  }
+
+  /* Taller to a finger, and the margin gives the height back to the row. */
+  .item__title {
+    margin-block: calc(-1 * var(--space-3));
+    padding-block: var(--space-3);
+  }
+
+  .card__more {
+    width: var(--control-small);
+    height: var(--control-small);
+  }
+
+  .task__box {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}

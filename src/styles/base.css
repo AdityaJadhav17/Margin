@@ -126,6 +126,12 @@ th {
   font-weight: 500;
 }
 
+/* AC-117.2. The browser's own grey is under 4.5:1 on every surface here. */
+::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
 /* Keyboard users get a ring, mouse users do not. Never outline: none. */
 :focus-visible {
   outline: 2px solid var(--accent);
