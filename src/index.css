@@ -30,4 +30,5 @@
 @import './components/BulkAdd.css';
 @import './components/CategoryFilter.css';
 @import './components/Find.css';
+@import './styles/touch.css';
 @import './styles/forced.css';

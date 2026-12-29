@@ -35,9 +35,10 @@
   font-size: 1rem;
 }
 
-/* The only field in the box and always focused, so a ring says nothing. */
+/* AC-117.6. Inside the edge, which the dialog would otherwise cut off. */
 .find__box:focus-visible {
-  outline: none;
+  outline-offset: -2px;
+  border-radius: var(--radius-card);
 }
 
 .find__hits {

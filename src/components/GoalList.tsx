@@ -69,6 +69,8 @@ export default function GoalList({
 
   function card(goal: Goal) {
     const { done, total } = progressOf(items, goal.id);
+    // AC-117.5. An achieved goal sits under the Achieved heading.
+    const Name = goal.achievedAt ? 'h3' : 'h2';
     return (
       <li
         className={goal.achievedAt ? 'goal goal--achieved' : 'goal'}
@@ -78,7 +80,7 @@ export default function GoalList({
         tabIndex={-1}
       >
         <div className="card__head">
-          <h3 className="goal__name">{goal.name}</h3>
+          <Name className="goal__name">{goal.name}</Name>
           <MoreButton
             name={goal.name}
             open={more === goal.id}
