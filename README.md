@@ -23,15 +23,17 @@ How it fits together, drawn from the code itself:
 
 ## What it does
 
-Nine views, in a sidebar, and a button at its foot that switches between light
-and dark. With no choice made, the app follows your system. On a phone-sized
+Nine views, in a sidebar that groups them by what they are for, and a button at
+its foot that switches between light and dark. With no choice made, the app follows your system. On a phone-sized
 window the sidebar becomes a floating tab bar, with the rarer views under More
 and a + for adding from anywhere.
 
 **Home** holds anything with a date and a consequence: a midterm, rent, a
 dentist appointment, a friend's birthday. It opens on today's date and one line
-that says how the day stands: "2 due today · 1 overdue · 4 this week". Scroll
-and the large date gives way to a slim bar that keeps it in view.
+that says how the day stands: "2 due today · 1 overdue · 4 this week". While
+your routine has tasks left today, the line ends with how many, and pressing
+that opens Routine. Scroll and the large date gives way to a slim bar that keeps
+it in view.
 
 - **Add a deadline…** is one line until you use it. Click it and the rest opens
   under it, the date already on today; press Enter and it folds away again.
