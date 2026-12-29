@@ -583,7 +583,8 @@ describe('US-102 typed and imported dates keep the stored range', () => {
   });
 });
 
-test('AC-108.8 weekdayMonth names the weekday and month of a day', () => {
+// Supports AC-108.8, whose test is in CalendarView.test.tsx.
+test('weekdayMonth names the weekday and month of a day', () => {
   expect(weekdayMonth('2026-09-16')).toEqual({
     weekday: 'Wednesday',
     month: 'September',

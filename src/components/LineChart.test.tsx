@@ -62,7 +62,8 @@ describe('the shapes a real series can take', () => {
   });
 });
 
-test('AC-108.8 the area under the line is shaded', () => {
+// Supports AC-108.8, whose test is in CalendarView.test.tsx.
+test('the area under the line is shaded', () => {
   const { container } = render(
     <Chart label="shaded" values={[1, 3, 2]} max={5} />,
   );

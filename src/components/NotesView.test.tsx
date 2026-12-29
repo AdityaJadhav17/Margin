@@ -183,7 +183,8 @@ test('AC-80.5 a search with no match says so', async () => {
   expect(screen.getByText('No results')).toBeVisible();
 });
 
-test('AC-108.4 an empty list says so without a full stop', () => {
+// Supports AC-108.4, whose test is in Dashboard.test.tsx.
+test('an empty list says so without a full stop', () => {
   renderNotes({ notes: [] });
 
   expect(screen.getByText('No notes yet', { exact: true })).toBeVisible();

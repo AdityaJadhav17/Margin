@@ -1,4 +1,5 @@
 import css from '../styles/base.css?raw';
+import self from './tokens.test.ts?raw';
 
 /**
  * AC-69.3. The spacing scale is set in rem, so gaps grow with the text size
@@ -13,19 +14,15 @@ test('AC-69.3 every spacing token is in rem', () => {
   for (const value of spaces) expect(value).toMatch(/^[\d.]+rem$/);
 });
 
-test('AC-108.7 two corners: 8px for controls, 12px for containers', () => {
+test('AC-108.7 two corners, no pills, and a hairline where you are', () => {
   expect(css).toMatch(/--radius:\s*8px;/);
   expect(css).toMatch(/--radius-card:\s*12px;/);
-});
 
-test('AC-108.7 filter choices are not pills', () => {
   const filter = Object.entries(sheets).find(([f]) =>
     f.endsWith('CategoryFilter.css'),
   )![1];
   expect(filter).not.toMatch(/border-radius:\s*999px/);
-});
 
-test('AC-108.7 where you are has a hairline', () => {
   const shell = Object.entries(sheets).find(([f]) =>
     f.endsWith('Shell.css'),
   )![1];
@@ -119,7 +116,7 @@ test('AC-108.1 every margin, padding, gap and offset is on a 4px grid', () => {
   }
 });
 
-test('AC-108.2 the neutrals lean toward paper and ink', () => {
+test('AC-108.2 neutrals lean toward paper, and where you are is ink', () => {
   for (const name of NEUTRALS) {
     for (const [, value] of css.matchAll(
       new RegExp(String.raw`--${name}:\s*([^;]+);`, 'g'),
@@ -135,13 +132,24 @@ test('AC-108.2 the neutrals lean toward paper and ink', () => {
       }
     }
   }
-});
 
-test('AC-108.2 where you are is marked in ink, not the accent', () => {
   // Literal hex, so contrast.test.ts still checks the pair.
   const value = (name: string) =>
     new RegExp(String.raw`--${name}:\s*([^;]+);`).exec(css)![1];
   expect(value('sidebar-current')).toBe(value('text'));
+
+  const block = (file: string, selector: string) => {
+    const text = Object.entries(sheets).find(([f]) => f.endsWith(file))![1];
+    return text.split(selector + ' {')[1]?.split('}')[0] ?? '';
+  };
+  for (const [file, selector] of [
+    ['narrow.css', '.sidebar__item--current'],
+    ['Shell.css', ".sheet__link[aria-current='page']"],
+  ]) {
+    const rule = block(file!, selector!);
+    expect(rule, `${file} ${selector}`).toMatch(/color:\s*var\(--text\)/);
+    expect(rule, `${file} ${selector}`).not.toMatch(/var\(--accent\)/);
+  }
 });
 
 /** AC-108.5. Selectors that hold figures read against each other. */
@@ -170,7 +178,16 @@ test('AC-108.5 two weights, and tabular figures', () => {
   }
 });
 
-test('AC-108.9 one easing curve and three durations', () => {
+const scripts = import.meta.glob(
+  ['../**/*.ts', '../**/*.tsx', '!../**/*.test.*'],
+  {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  },
+) as Record<string, string>;
+
+test('AC-108.9 one curve and three durations, and what enters takes 300ms', () => {
   for (const [file, text] of Object.entries(sheets)) {
     for (const [, value] of text.matchAll(
       /(?:transition|animation)(?:-duration|-timing-function)?:\s*([^;]+);/g,
@@ -188,18 +205,7 @@ test('AC-108.9 one easing curve and three durations', () => {
       expect(value, `${file} curve`).not.toMatch(/var\(--drawer\)/);
     }
   }
-});
 
-const scripts = import.meta.glob(
-  ['../**/*.ts', '../**/*.tsx', '!../**/*.test.*'],
-  {
-    query: '?raw',
-    import: 'default',
-    eager: true,
-  },
-) as Record<string, string>;
-
-test('AC-108.9 script-side motion uses the same curve and durations', () => {
   for (const [file, text] of Object.entries(scripts)) {
     for (const [options] of text.matchAll(/\{[^{}]*\beasing:[^{}]*\}/g)) {
       const easing = /\beasing:\s*'([^']*)'/.exec(options)?.[1];
@@ -211,24 +217,7 @@ test('AC-108.9 script-side motion uses the same curve and durations', () => {
       if (ms) expect(['150', '200', '300'], `${file} duration`).toContain(ms);
     }
   }
-});
 
-test('AC-108.2 the phone marks the current tab and sheet link in ink', () => {
-  const block = (file: string, selector: string) => {
-    const text = Object.entries(sheets).find(([f]) => f.endsWith(file))![1];
-    return text.split(selector + ' {')[1]?.split('}')[0] ?? '';
-  };
-  for (const [file, selector] of [
-    ['narrow.css', '.sidebar__item--current'],
-    ['Shell.css', ".sheet__link[aria-current='page']"],
-  ]) {
-    const rule = block(file!, selector!);
-    expect(rule, `${file} ${selector}`).toMatch(/color:\s*var\(--text\)/);
-    expect(rule, `${file} ${selector}`).not.toMatch(/var\(--accent\)/);
-  }
-});
-
-test('AC-108.9 what enters takes 300ms: the day popover and the reduced-motion sheet', () => {
   const text = (file: string) =>
     Object.entries(sheets).find(([f]) => f.endsWith(file))![1];
   const day = /\.calendar__day \{[^}]*transition[^}]*\}/.exec(
@@ -238,4 +227,47 @@ test('AC-108.9 what enters takes 300ms: the day popover and the reduced-motion s
   expect(day).not.toMatch(/--speed-leave/);
   const reduced = text('Shell.css').split('prefers-reduced-motion: reduce')[1]!;
   expect(reduced.split('}')[0]).toMatch(/opacity var\(--speed-enter\)/);
+});
+
+test('AC-112.4 the motion tokens hold the three durations and the curve', () => {
+  for (const [name, value] of [
+    ['speed', '150ms'],
+    ['speed-leave', '200ms'],
+    ['speed-enter', '300ms'],
+    ['ease-out', 'cubic-bezier(0.22, 1, 0.36, 1)'],
+  ]) {
+    const declared = [
+      ...css.matchAll(new RegExp(String.raw`--${name}:\s*([^;]+);`, 'g')),
+    ].map((match) => match[1]);
+    expect(declared, `--${name}`).toEqual([value]);
+  }
+});
+
+/** AC-112.3. Every unit test file, read as text. */
+const tests = import.meta.glob('../**/*.test.{ts,tsx}', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+test('AC-112.3 no two unit tests share a US-108 criterion', () => {
+  const found = new Map<string, string[]>();
+  // A glob leaves out the file that calls it, so this one is added by hand.
+  const all = { ...tests, './tokens.test.ts': self };
+  for (const [file, text] of Object.entries(all)) {
+    for (const [, , title] of text.matchAll(
+      /\b(?:test|it)(?:\.\w+)*\(\s*(['"`])(.*?)\1/g,
+    )) {
+      for (const [id] of title!.matchAll(/AC-108\.\d+/g)) {
+        found.set(id, [...(found.get(id) ?? []), file]);
+      }
+    }
+  }
+  const repeated = [...found]
+    .filter(([, files]) => files.length > 1)
+    .map(([id, files]) => `${id}: ${files.join(', ')}`);
+
+  expect(Object.keys(tests), 'other test files').not.toEqual([]);
+  expect(found.size, 'titles were read').toBeGreaterThan(0);
+  expect(repeated).toEqual([]);
 });
