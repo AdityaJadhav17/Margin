@@ -51,7 +51,7 @@ const SHELL = [
   '/manifest.webmanifest',
   '/icon.svg',
   '/icons/apple-touch-icon.png',
-  '/icons/icon-192.png',
+  '/icons/sheet-192.png',
 ];
 
 /** The hashed files a page loads, read as scripts/check-deploy.mjs reads them. */
