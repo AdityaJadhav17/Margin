@@ -147,6 +147,14 @@
     font-size: 0.75rem;
   }
 
+  /* AC-112.1. A row's due line takes its own line under the title, indented
+     to it like the course line below. Not Paste a list's, which shares the
+     class. */
+  .item > .item__due {
+    flex: 1 1 100%;
+    padding-left: calc(20px + var(--space-3));
+  }
+
   /* AC-110.3. Tomorrow and Drop follow the course line, indented to it. */
   .item__triage {
     order: 2;

@@ -165,6 +165,11 @@ describe('the two palettes', () => {
     expect(Number(contrast('#000000', '#ffffff').toFixed(0))).toBe(21);
     expect(contrast('#123456', '#123456')).toBe(1);
   });
+
+  // Supports AC-112.5, whose test is in tokens.test.ts.
+  test('a dark card is lighter than the dark page', () => {
+    expect(luminance(dark.surface!)).toBeGreaterThan(luminance(dark.bg!));
+  });
 });
 
 describe('US-110 one accent per screen', () => {

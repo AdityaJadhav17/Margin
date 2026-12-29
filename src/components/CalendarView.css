@@ -315,6 +315,9 @@
   font-size: 0.8125rem;
   font-weight: 400;
   line-height: 1.25;
+  /* AC-112.6. The ruled margin beside the open day's date, as on Home. */
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--border);
 }
 
 .calendar__day-weekday {
@@ -414,6 +417,25 @@
   color: var(--text-muted);
 }
 
+/* AC-112.2. A day's only title may take two lines before it is cut. With a
+   second title, or two holidays or goals above it, it keeps one, or its week
+   would grow and a six-week month would no longer fit the window. Narrower
+   cells split words, so they keep one line too. */
+@media (min-width: 901px) {
+  .calendar__item:not(.calendar__item ~ *, span ~ span ~ *):not(
+      :has(~ .calendar__item)
+    ) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    /* Safari does not clamp a button, so this stops it at two lines and the
+       4px of padding. It shows no ellipsis there. */
+    max-height: calc(2lh + 4px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (max-width: 700px) {
   /* AC-110.2. On a phone a message has no room beside the title, so it
      takes its own row and wraps in full; empty, it stays out of the flow. */
@@ -433,6 +455,12 @@
 
   .calendar__item {
     font-size: 0.6875rem;
+  }
+
+  /* AC-112.7. The days get the width: 40px still holds "heavy" whole, and a
+     longer count wraps. In rem, so it grows with the text. */
+  .calendar__weekday:last-child {
+    width: 2.5rem;
   }
 }
 
