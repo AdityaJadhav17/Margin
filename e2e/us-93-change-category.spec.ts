@@ -74,15 +74,19 @@ test('AC-93.2 Category and Priority share a row under Due, and Course and Goal t
   await seed(page);
   await page.getByRole('button', { name: 'Team sync', exact: true }).click();
 
-  const [due, category, priority, course, goal] = await Promise.all(
-    ['Due', 'Category', 'Priority', 'Course', 'Goal'].map((name) =>
-      field(page, name).boundingBox(),
-    ),
-  );
-  expect(priority!.y).toBe(category!.y);
-  expect(category!.y).toBeGreaterThan(due!.y);
-  expect(goal!.y).toBe(course!.y);
-  expect(course!.y).toBeGreaterThan(category!.y);
+  // The panel slides in, so two fields measured mid-slide disagree. Again
+  // until it has settled.
+  await expect(async () => {
+    const [due, category, priority, course, goal] = await Promise.all(
+      ['Due', 'Category', 'Priority', 'Course', 'Goal'].map((name) =>
+        field(page, name).boundingBox(),
+      ),
+    );
+    expect(priority!.y).toBe(category!.y);
+    expect(category!.y).toBeGreaterThan(due!.y);
+    expect(goal!.y).toBe(course!.y);
+    expect(course!.y).toBeGreaterThan(category!.y);
+  }).toPass();
 });
 
 test('AC-93.1 a category changed in the open event is where the filter looks, after a reload', async ({
