@@ -1,5 +1,5 @@
 import { toDateValue } from './dates';
-import type { Item } from './types';
+import type { Item, Task } from './types';
 
 /**
  * What is still open and due today. AC-16.1 and AC-16.3.
@@ -34,5 +34,13 @@ export function completedYesterday(items: Item[], now: Date): number {
     (item) =>
       item.completedAt !== null &&
       toDateValue(new Date(item.completedAt)) === key,
+  ).length;
+}
+
+/** AC-114.4. Routine tasks not ticked today; an empty line is not one yet. */
+export function routineLeft(tasks: Task[], now: Date): number {
+  const today = toDateValue(now);
+  return tasks.filter(
+    (task) => task.title.trim() !== '' && task.doneOn !== today,
   ).length;
 }

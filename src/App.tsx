@@ -412,7 +412,12 @@ export default function App() {
         </>
       ) : (
         <>
-          <StatRow items={db.items} now={current} />
+          <StatRow
+            items={db.items}
+            tasks={db.tasks}
+            now={current}
+            onRoutine={() => setView('routine')}
+          />
 
           {/*
             Above the form, not between it and the list: US-05 wants Tab to go

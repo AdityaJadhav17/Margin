@@ -18,6 +18,21 @@
   color: var(--text-muted);
 }
 
+/* AC-114.4. Words in the sentence that go somewhere. The padding is room for
+   a finger; the margin gives it back, so the line keeps its height. */
+.today__link {
+  margin: calc(-1 * var(--space-2)) 0;
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--text-muted);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 /*
  * AC-73. As Home scrolls, the large date fades and shrinks away and a slim
  * translucent bar takes its place: the iOS large title. Both are driven by
